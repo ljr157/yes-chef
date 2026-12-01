@@ -145,7 +145,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <div class="meta"><span id="pills" style="display:contents"><b>Healthy · high protein</b><b>Mediterranean · Blue Zones</b><b>Weeknights ≤ 40 min</b></span><select id="weekSel" aria-label="Choose week"></select></div>
 </div></header>
 <nav aria-label="Sections"><div class="wrap pad">
-  <button data-tab="today">Today</button><button data-tab="week">Week</button><button data-tab="shop">Shop</button><button data-tab="prep">Prep</button><button data-tab="stock">Inventory</button><button data-tab="notes">Notes</button>
+  <button data-tab="today">Today</button><button data-tab="week">Week</button><button data-tab="shop">Shop</button><button data-tab="prep">Prep</button><button data-tab="stock">Inventory</button><button data-tab="dogs">Dogs</button><button data-tab="notes">Notes</button>
 </div></nav>
 <main><div class="wrap pad" id="view"></div></main>
 <footer>YES CHEF! · Calories and protein are approximate, from standard nutrition values. If a temperature isn't met, keep cooking.</footer>
@@ -622,11 +622,93 @@ function renderStock(){
    ${groups.map(([g,locs])=>`<h3>${g==="PANTRY"?"Pantry":g==="REFRIGERATOR"?"Refrigerator":"Freezer"}</h3>${locs.map(l=>{const items=inv.filter(x=>x.loc===l).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
      return `<div class="group"><h3>${esc(l.toUpperCase())}<span>${l.startsWith("Garage")?"Overflow · ":""}${items.length} items</span></h3>${items.length?items.map(x=>`<div class="row"><div class="c"><b>${esc(x.name)}${x.qty?" · "+esc(x.qty):""}</b>${x.note?`<p>${esc(x.note)}</p>`:""}</div><div class="acts"><button class="btn sm" data-edit="${esc(x.id)}">Edit</button><button class="btn sm" data-del="${esc(x.id)}">Used up</button></div></div>`).join(""):`<div class="empty">Nothing listed here yet. Add an item above.</div>`}</div>`}).join("")}`).join("")}`;
 }
+/* ---------- dogs: one batch card, shared by every week ---------- */
+const DOGS = {
+  sub:"One batch with 3 lb of meat feeds Oakleigh and Darby breakfast and dinner for about 7 to 8 days. Cook it Sunday with the people prep. No chicken (that includes broth, fat and eggs) and no farmed fish.",
+  pups:[
+    ["Oakleigh","25 lb · 10 yr · female · medium active","4 oz (1/2 cup)","4 oz (1/2 cup)","8 oz · ~305 kcal","~600 to 650 kcal","Up to ~60 kcal"],
+    ["Darby","18 lb · 6 yr · male · light active","3 oz (1/3 cup + 1 Tbsp)","3 oz (1/3 cup + 1 Tbsp)","6 oz · ~230 kcal","~470 to 540 kcal","Up to ~50 kcal"]],
+  calNote:"The batch runs about 38 kcal per ounce (about 300 per cup). At these portions it covers roughly half of what each dog burns in a day, which is how 3 lb of meat stretches to 7 to 10 days; the rest comes from what you mix in with it. If this batch is ever their whole meal, double the portions (Oakleigh 8 oz, Darby 6.5 oz per meal) and plan 6 lb of meat a week.",
+  batch:{t:"Beef, liver and sardine bowl with sweet potato and garden greens",time:"About 60 min, 35 min active. One Dutch oven + food processor. Makes about 6 1/2 lb (105 oz) cooked.",
+    yield:"About 15 days of meals for two dogs = 7 to 8 days",
+    shares:"Shares sweet potato, broccoli, spinach, carrots and blueberries with the people list.",
+    pull:["3 lb lean ground beef, 90/10 (rotate each batch: turkey, lamb, bison, pork or venison)","6 oz beef liver","2 cans (3.75 to 4.4 oz) sardines in water, no salt added","2 lb sweet potatoes, peeled, 1/2-inch dice","8 oz broccoli","8 oz carrots","8 oz green beans, trimmed","5 oz baby spinach or kale","1 cup blueberries, fresh or frozen","About 3/4 cup water"],
+    steps:["Simmer the sweet potato in water to cover 12 to 15 min, until fork-tender. Drain and mash roughly.","Meanwhile pulse the broccoli, carrots and green beans in the food processor until finely minced, then pulse in the spinach. Dogs get far more from vegetables that are finely chopped or pureed.","Finely chop or pulse the liver.","Put the beef and 1/4 cup water in a Dutch oven over medium heat. Break it up and cook 6 to 8 min, until no pink remains. No oil, salt, onion, garlic or seasoning. Keep the fat from 90/10 beef; with 80/20 or 85/15, spoon off about half.","Stir in the liver and cook 3 min, until no pink remains.","Add the minced vegetables and 1/2 cup water. Cover and steam 4 to 5 min, until bright and just tender.","Off the heat, fold in the sweet potato, blueberries and sardines (mash them with their water).","Spread on a sheet pan to cool fast, within 1 hour. Then portion (see storage below).","At each meal, mix their balancing supplement into the bowl at the label dose. Don't cook it in, because heat breaks down vitamins."],
+    tip:"Serve at room temperature or with a splash of warm water stirred in. Never microwave hot spots into it.",
+    note:"Proportions follow the fresh-food approach of Dr. Becker, Dr. Dobias, Dr. Morgan and Dr. Harvey: about 60% muscle meat and organ, 5% liver, the rest finely chopped vegetables, a little low-glycemic starch, and fish for omega-3s."},
+  treats:[
+    {w:"TREAT",t:"Beef liver chips",time:"10 min prep, about 2 hr at 250°F.",yield:"About 80 thumbnail pieces · ~5 kcal each",
+     pull:["10 oz beef liver (the rest of the 1 lb pack)"],
+     steps:["Freeze the liver 30 min so it slices cleanly. Slice 1/4 inch thick.","Lay on a parchment-lined sheet pan. Bake at 250°F about 2 hr, flipping once, until dry and leathery all the way through.","Cool, then snip into thumbnail pieces with kitchen shears."],
+     note:"Liver is rich in vitamin A, so keep it to 2 or 3 pieces a day. Fridge 2 weeks, freezer 3 months."},
+    {w:"TREAT",t:"Sweet potato chews",time:"5 min prep, 2 1/2 to 3 hr at 250°F.",yield:"About 20 slices · ~13 kcal each",
+     pull:["1 large sweet potato, scrubbed (no need to peel)"],
+     steps:["Slice lengthwise into 1/4-inch planks.","Bake on parchment at 250°F for 2 1/2 to 3 hr, flipping halfway, until leathery and bendy, not crisp.","Cool completely before storing."],
+     note:"Fridge 2 weeks, freezer 3 months. Oakleigh 2 a day, Darby 1 or 2."},
+    {w:"TREAT",t:"Frozen blueberry-pumpkin kefir bites",time:"5 min prep, 3 hr freeze.",yield:"About 24 bites · ~8 kcal each",
+     pull:["1 cup plain unsweetened kefir or Greek yogurt (no xylitol or sweetener)","1/2 cup pure pumpkin puree (not pie filling)","1/2 cup blueberries"],
+     steps:["Stir the kefir and pumpkin together until smooth.","Drop 2 or 3 blueberries into each cup of a mini silicone mold, then fill with the pumpkin mix (about 1 Tbsp each).","Freeze 3 hr, pop out and keep in a freezer bag."],
+     note:"Start with 1 a day to make sure dairy agrees with them. Freeze the leftover pumpkin in an ice-cube tray for the next batch."}],
+  storage:[
+    "Fridge: the first 3 days of meals, in one covered container. Use within 3 days.",
+    "Freezer: portion the rest into daily packs (Oakleigh 8 oz + Darby 6 oz = 14 oz, or one small bag per dog). Label with the date. Keeps 2 to 3 months.",
+    "Every night, move the next day's pack to the fridge. Thawed food keeps 2 days; don't refreeze it.",
+    "Wash bowls after every meal. Pick up anything uneaten after 30 min."],
+  rotate:[
+    "Change the meat each batch for variety, a core idea for Dr. Dobias and Dr. Becker: beef, turkey, lamb, bison, pork loin, venison. Use beef or lamb liver.",
+    "Fish: wild sardines, wild Alaskan salmon (canned is fine) or wild mackerel. Fresh \"Atlantic salmon\" in stores is almost always farmed, so skip it.",
+    "Vegetables can follow the season and your own list: zucchini, Brussels sprouts, cauliflower, bok choy, squash or pumpkin all work.",
+    "Swap the sweet potato for pumpkin, butternut squash or 1 1/2 cups cooked quinoa."],
+  never:[
+    "Chicken in any form: meat, broth, fat, eggs, or chicken in treat or supplement labels.",
+    "Farmed fish, including most fresh Atlantic salmon.",
+    "Onion, garlic, chives, leeks, grapes, raisins, chocolate, macadamia nuts, avocado pits, cooked bones, added salt.",
+    "Xylitol (birch sugar), which hides in some yogurts, peanut butters and gums."],
+  vet:"These amounts are a starting point worked out from each dog's weight, age and activity, not a prescription. Please confirm them with your vet, and check that the supplement supplies calcium (a boneless meat diet is low in it), ideally with a vet nutritionist's balancing recipe. Weigh both dogs every 2 weeks; if one gains or loses, change that dog's portion by about 10%.",
+  shop:{sec:"Dogs: batch + treats",chk:[11,12],items:[
+    ["Lean ground beef 90/10, 3 lb","Grass-fed if you can. Next batch: turkey, lamb, bison or pork."],
+    ["Beef liver, 1 lb","6 oz batch, 10 oz liver chips. Freeze any extra."],
+    ["Sardines in water, no salt added, 2 cans","Canned sardines are wild-caught. Not in oil or sauce."],
+    ["Sweet potatoes, 3 lb","2 lb batch, 1 large for chews."],
+    ["Broccoli, 8 oz","Buy with your own produce."],
+    ["Carrots, 8 oz",""],
+    ["Green beans, 8 oz",""],
+    ["Baby spinach or kale, 5 oz",""],
+    ["Blueberries, 1 1/2 cups","Fresh or frozen. 1 cup batch, 1/2 cup treat bites."],
+    ["Pure pumpkin puree, 1 can (15 oz)","Not pie filling."],
+    ["Plain unsweetened kefir or Greek yogurt, 1 cup","No xylitol or sweetener."],
+    ["Their balancing supplement","Enough for 8 days of meals?"],
+    ["Freezer containers or bags + labels","5 daily packs."]]},
+  budget:"About $40 to $55 per batch, depending on the meat."
+};
+WEEKS.forEach(w=>{if((w.start||w.id)>="2026-11-30"&&w.shop&&!w.shop.some(s=>s.sec===DOGS.shop.sec))w.shop.push(DOGS.shop)});
+function renderDogs(){
+  const D=DOGS;
+  view.innerHTML=`<h2>Dog kitchen</h2><p class="sub">${esc(D.sub)}</p>
+   <div class="group"><h3>PORTIONS PER MEAL<span>Weigh with a kitchen scale</span></h3>
+   <table><thead><tr><th>Dog</th><th>Breakfast</th><th>Dinner</th><th>Batch a day</th></tr></thead><tbody>
+   ${D.pups.map(p=>`<tr><td><b>${esc(p[0])}</b><br><small style="color:var(--muted)">${esc(p[1])}</small></td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${esc(p[4])}</td></tr>`).join("")}
+   </tbody></table>
+   <table><thead><tr><th>Dog</th><th>Daily calorie need</th><th>Treats a day (10%)</th></tr></thead><tbody>
+   ${D.pups.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[5])}</td><td>${esc(p[6])}</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="note">${esc(D.calNote)}</div>
+   ${recipe("BATCH · SUNDAY",D.batch,true)}
+   <div class="group"><h3>SUPPLEMENT</h3><ul class="plain"><li>Mix it into each bowl at breakfast and dinner, at the dose on its label for each dog's weight. It's what balances the vitamins and minerals.</li><li>Make sure it supplies calcium. If it doesn't, ask your vet what to add, because meat without bone is low in calcium.</li></ul></div>
+   <div class="group"><h3>STORAGE</h3><ul class="plain">${D.storage.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <h3>Healthy treats</h3>
+   ${D.treats.map(t=>recipe(t.w,t,false)).join("")}
+   <div class="group"><h3>ROTATE AND SWAP</h3><ul class="plain">${D.rotate.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <div class="group"><h3>NEVER IN THE DOG POT</h3><ul class="plain">${D.never.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <div class="group"><h3>SHOPPING LIST<span>Also on the Shop tab</span></h3>${D.shop.items.map(it=>`<div class="row"><div class="c"><b>${esc(it[0])}</b>${it[1]?`<p>${esc(it[1])}</p>`:""}</div></div>`).join("")}</div>
+   <p class="sub">${esc(D.budget)}</p>
+   <div class="note"><b>Check with your vet.</b> ${esc(D.vet)}</div>`;
+}
 function render(){
   const w=W(); $("#hTitle").textContent=w.label; $("#hSub").textContent=RANGE[w.id]||w.theme;
   $("#pills").innerHTML=(w.pills||["Healthy · high protein","Mediterranean · Blue Zones","Weeknights ≤ 40 min"]).map(p=>`<b>${esc(p)}</b>`).join("");
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.tab===state.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  ({today:renderToday,week:renderWeek,shop:renderShop,prep:renderPrep,stock:renderStock,notes:renderNotes})[state.tab]();
+  ({today:renderToday,week:renderWeek,shop:renderShop,prep:renderPrep,stock:renderStock,dogs:renderDogs,notes:renderNotes})[state.tab]();
 }
 
 /* ---------- events ---------- */
@@ -653,7 +735,7 @@ view.addEventListener("submit",e=>{e.preventDefault();const name=$("#fName").val
   const it={name,qty:$("#fQty").value.trim(),loc:$("#fLoc").value,note:$("#fNote").value.trim()};
   if(state.editing)it.id=state.editing.id;state.editing=null;saveItem(it);if(db)render()});
 (function(){const now=new Date();const i=WEEKS.findIndex(w=>{const s=new Date((w.start||w.id)+"T00:00:00");return now>=s&&now<new Date(s.getTime()+7*864e5)});if(i>=0){state.week=i;$("#weekSel").value=String(i)}})();
-const TABS=["today","week","shop","prep","stock","notes"];
+const TABS=["today","week","shop","prep","stock","dogs","notes"];
 const h=location.hash.slice(1); if(TABS.includes(h))state.tab=h;
 window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==state.tab){state.tab=t;render()}});
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details.more").forEach(x=>x.open=true));
