@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YES Chef!">
+<meta name="theme-color" content="#142a27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>YES Chef Kitchen</title>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the laminated prep sheet on a restaurant pass. Forest header band, sticky pill tabs, meal tickets, sage-headed groups. Single column to 760px. */
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#142a27; --muted:#566760; --line:#d5dfd9; --sage:#e7f2ec; --green:#25554a; --on-green:#fbfaf7; --clay:#af5632;
+  --head:#142a27; --head-ink:#ffffff; --pill:#34584f; --pill-line:#547368; --eyebrow:#eeb490;
+  --buy-bg:#eef0ee; --buy-fg:#4b5a55; --got-bg:#dcefe4; --got-fg:#1f5a44; --have-bg:#e1ecf7; --have-fg:#2c5d8f; --chk-bg:#f8e7d9; --chk-fg:#a04c29;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1d1b; --panel:#172b28; --ink:#e9f1ed; --muted:#9fb3ab; --line:#2a423d; --sage:#1d3833; --green:#7fc3a9; --on-green:#0f1d1b; --clay:#ee9a74;
+  --head:#0a1513; --pill:#24443d; --pill-line:#3b5c54;
+  --buy-bg:#243631; --buy-fg:#c6d3ce; --got-bg:#1f3d31; --got-fg:#9fe0c2; --have-bg:#1d3045; --have-fg:#a6caf0; --chk-bg:#3d2a1e; --chk-fg:#f2b08e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1d1b; --panel:#172b28; --ink:#e9f1ed; --muted:#9fb3ab; --line:#2a423d; --sage:#1d3833; --green:#7fc3a9; --on-green:#0f1d1b; --clay:#ee9a74;
+  --head:#0a1513; --pill:#24443d; --pill-line:#3b5c54;
+  --buy-bg:#243631; --buy-fg:#c6d3ce; --got-bg:#1f3d31; --got-fg:#9fe0c2; --have-bg:#1d3045; --have-fg:#a6caf0; --chk-bg:#3d2a1e; --chk-fg:#f2b08e; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 var(--body);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--head);color:var(--head-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:20px}
+.eb{font:800 .78rem var(--display);color:var(--eyebrow);letter-spacing:.04em}
+h1{font:900 clamp(2rem,8vw,2.9rem)/1 var(--display);margin:8px 0 6px;letter-spacing:-.03em;text-wrap:balance}
+header p{margin:0;opacity:.88;font-size:.95rem}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.meta b{background:var(--pill);border:1px solid var(--pill-line);padding:6px 11px;border-radius:20px;font-size:.8rem;font-weight:600}
+.meta select{background:var(--pill);border:1px solid var(--pill-line);color:var(--head-ink);border-radius:20px;padding:6px 10px;font-size:.8rem;font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:var(--green);font-weight:700;font-size:.9rem;padding:11px 13px;border-radius:10px;min-height:44px;cursor:pointer}
+nav button[aria-current="page"]{background:var(--green);color:var(--on-green)}
+main .wrap{padding-block:18px 60px}
+h2{font:800 1.6rem/1.1 var(--display);margin:0 0 6px;letter-spacing:-.02em}
+h3{font:800 1rem var(--display);margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.days button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;min-width:58px;min-height:52px;cursor:pointer;line-height:1.1}
+.days button b{display:block;font:800 .95rem var(--display)}
+.days button small{font-size:.72rem;color:var(--muted)}
+.days button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.days button[aria-pressed="true"] small{color:inherit}
+.note{background:var(--sage);border-radius:12px;padding:11px 14px;margin:12px 0;font-size:.92rem}
+.ticket{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(22,41,30,.05)}
+.ticket .when{font:800 .8rem var(--display);color:var(--clay);padding-top:2px;letter-spacing:.03em}
+.ticket strong{display:block;font-size:1.02rem;line-height:1.3}
+.ticket .m{font-size:.82rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;display:grid;gap:2px}
+.ticket .m b{color:var(--ink);font-weight:600}
+.lo{display:inline-block;margin:6px 4px 0 0;font-size:.75rem;font-weight:700;color:var(--green);background:var(--sage);border-radius:6px;padding:2px 7px}
+.lo.og{color:var(--clay)}
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;color:var(--green);font-weight:700;font-size:.88rem;list-style:none;min-height:32px;display:flex;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more ol{margin:8px 0 0;padding-left:20px;font-size:.92rem;display:grid;gap:5px}
+details.more ul{margin:6px 0 0;padding-left:20px;font-size:.9rem;display:grid;gap:2px}
+.lbl{font:800 .75rem var(--display);color:var(--clay);margin:12px 0 0;letter-spacing:.04em}
+.ticket.feat{border-color:var(--clay)}
+.plain{margin:0;padding:12px 14px 12px 32px;font-size:.92rem;display:grid;gap:6px}
+@media print{nav,.meta select,.chips,.acts,footer{display:none!important}details.more>*{display:block}.ticket,.group{break-inside:avoid;box-shadow:none}header{padding-top:12px}}
+.tip{margin:10px 0 0;font-size:.88rem;background:var(--sage);border-radius:8px;padding:8px 10px}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.totals>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.totals small{display:block;font-size:.72rem;color:var(--muted)}
+.totals b{font:800 1.25rem var(--display);font-variant-numeric:tabular-nums}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.group h3{margin:0;padding:12px 14px;background:var(--sage);font-size:.85rem;display:flex;justify-content:space-between;gap:8px}
+.group h3 span{font:600 .75rem var(--body);color:var(--muted)}
+.row{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.group h3 + .row{border-top:0}
+.row .c{flex:1;display:grid;gap:2px}
+.row b{font-size:.95rem;line-height:1.3;font-weight:600}
+.row p{margin:0;font-size:.8rem;color:var(--muted)}
+.row .hint{font-size:.78rem;color:var(--have-fg);font-weight:600}
+.row .acts{display:flex;gap:6px;align-items:center;flex:none}
+.empty{padding:14px;color:var(--muted);font-size:.9rem}
+.check input[type=checkbox]{appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--green);border-radius:7px;margin:1px 0 0;display:grid;place-items:center;background:transparent;cursor:pointer}
+.check input[type=checkbox]:checked{background:var(--green)}
+.check input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid var(--on-green);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check.done b{text-decoration:line-through;color:var(--muted)}
+.st{border:0;border-radius:20px;padding:7px 12px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap;min-height:34px}
+.st-buy{background:var(--buy-bg);color:var(--buy-fg)} .st-got{background:var(--got-bg);color:var(--got-fg)}
+.st-have{background:var(--have-bg);color:var(--have-fg)} .st-chk{background:var(--chk-bg);color:var(--chk-fg)}
+.progress{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;background:var(--sage);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.progress small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.03em}
+.progress strong{font:800 1.1rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--green)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chips .st[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.btn.sm{padding:6px 10px;min-height:34px;font-size:.8rem}
+.wl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.group h3 + .wl{border-top:0}
+.wl .wk{font:800 .78rem var(--display);color:var(--clay);padding-top:2px}
+.wl b{display:block;font-size:.93rem;line-height:1.3}
+.wl small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--panel)}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--sage);font-size:.78rem;border-top:0}
+form.add{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}
+form.add .full{grid-column:1/-1}
+form.add input,form.add select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);width:100%}
+.share{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+footer{font-size:.78rem;text-align:center;color:var(--muted);padding:0 16px 40px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media (max-width:600px){.ticket{grid-template-columns:1fr;gap:4px}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.progress{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+
+</head><body>
+<header><div class="wrap pad">
+  <div class="eb">YES CHEF! · KITCHEN OPERATIONS</div>
+  <h1 id="hTitle">Week of Nov 30</h1>
+  <p id="hSub"></p>
+  <div class="meta"><span id="pills" style="display:contents"><b>Healthy · high protein</b><b>Mediterranean · Blue Zones</b><b>Weeknights ≤ 40 min</b></span><select id="weekSel" aria-label="Choose week"></select></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap pad">
+  <button data-tab="today">Today</button><button data-tab="week">Week</button><button data-tab="shop">Shop</button><button data-tab="prep">Prep</button><button data-tab="stock">Inventory</button>
+</div></nav>
+<main><div class="wrap pad" id="view"></div></main>
+<footer>YES CHEF! · Calories and protein are approximate, from standard nutrition values. If a temperature isn't met, keep cooking.</footer>
+
+<script>
+const S = {buy:"To buy", got:"Purchased", have:"On hand", chk:"Check pantry"};
+const ORDER = ["buy","got","have","chk"];
+const LOCS = ["Pantry","Kitchen fridge","Garage fridge","Kitchen freezer","Garage freezer"];
+const SEC_LOC = {"Produce":"Kitchen fridge","Meat and seafood":"Kitchen freezer","Dairy and eggs":"Kitchen fridge","Pantry and canned":"Pantry","Frozen":"Kitchen freezer","Butcher and meat":"Kitchen fridge","Dry, canned and drinks":"Pantry","Pantry and supplies":"Pantry"};
+const RANGE = {"2026-11-23":"Mon Nov 23 – Fri Nov 27, 2026 · 4 diners + 4 takeaway packs · Thursday 6:00 PM","2026-11-30-cozy":"Mon Nov 30 – Sun Dec 6, 2026 · 2 people · Cozy Recovery","2026-11-30":"Not shopped yet · saved to use on a later week · Aegean Islands"};
+const NOTES = {"2026-11-23":[
+ "Cook 3 lb thighs; reserve 2 cups cooked chicken for Tuesday.",
+ "Use Monday chicken; check holiday equipment and pickups.",
+ "Make cranberry sauce and apple crisp; dry-brine turkey. Collect the fresh turkey, hog maw and sausage by afternoon.",
+ "Production day. The hot, fully cooked hog maw goes into the raw turkey; thermometer-first roast. Breast, innermost thigh and hog maw center must each reach 165°F.",
+ "Use reserved turkey and vegetables; pack and freezer audit."],
+ "2026-11-30-cozy":[
+ "Rest. Soup tonight, then place one grocery order for Tuesday morning. Make the ginger tea whenever you want it.",
+ "Order arrives: freeze the chicken thighs, beef chuck and shrimp. Soup lunches are packed.",
+ "Easy stir-fry night. Freeze the steak 15 min before slicing.",
+ "Burrito bowl night. Move the shrimp and chicken thighs to the fridge tonight.",
+ "Fastest dinner of the week. Move the beef chuck to the fridge tonight.",
+ "Marinate the chicken whenever you are up. Mix Sunday's overnight oats tonight.",
+ "Slow Sunday: the stew bakes on its own. Pack Monday Dec 7 lunches before serving."],
+ "2026-11-30":[
+ "Prep day 2: chop Tuesday to Thursday while the chicken broils. Move the cod to the fridge tonight.",
+ "Egg bites double as today's snack. Move 2 lb turkey to the fridge tonight.",
+ "Stuffed peppers night. Wednesday check-in: dice weekend onions and peppers; move the beef to the fridge.",
+ "Moussaka night. Move shrimp and frozen quinoa to the fridge, and mix tomorrow's overnight oats.",
+ "Fastest dinner of the week. Move 2 lb turkey and the pork to the fridge tonight.",
+ "Weekend: shakshuka brunch, longer dinner. Brown the extra turkey for tomorrow's hash.",
+ "Pork tenderloin leftovers are Monday Dec 7's lunch. Next week's shop is tomorrow morning."]};
+
+const WEEKS = [
+{ id:"2026-11-23", label:"Thanksgiving Week", theme:"Keystone Hoggobbler", doc:"thanksgiving-week.pdf", docLabel:"Printable run book (PDF)",
+  pills:["5-day run book","Leftovers planned","Thermometer first"],
+  todaySub:"Dinners for 4, from the Thanksgiving run book. Tap a dish to open its recipe card. The run book doesn't plan breakfasts, lunches or snacks this week.",
+  weekSub:"Monday chicken becomes Tuesday soup. Wednesday uses the same potatoes, kale and apples as the holiday. Thursday vegetables, turkey and cranberry sauce become Friday bowls.",
+  prepSub:"All times are local service targets for a Thursday 6:00 PM dinner, not guaranteed roast durations. Tap to check off.",
+  budget:"", shopDay:"Main shop Monday 23. Butcher pickup Wednesday 25: turkey, hog maw and sausage.",
+  feature:{t:"Thursday menu",items:[
+   "THE KEYSTONE HOGGOBBLER: a 14-16 lb whole roast turkey containing a small, fully cooked sausage-and-potato Pennsylvania Dutch hog maw. The whole hog maw is cooked first, placed hot and loose into the turkey, then the turkey is roasted immediately.",
+   "Sides: cider-glazed Brussels sprouts and carrots · lemon-garlic green beans · apple-orange cranberry sauce · cider pan gravy.",
+   "Dessert: cinnamon apple-oat crisp.",
+   "Safety gate: the turkey breast, innermost thigh and center of the hog maw must each reach 165°F. This nested recipe has no validated roast duration, so don't work from a clock alone. If the core is below 165°F, keep cooking."]},
+  leftovers:[
+   "Monday: set aside 2 cups cooked chicken right away for Tuesday's soup.",
+   "Tuesday: soup makes 4 generous bowls, with optional lunch leftovers.",
+   "Wednesday: cranberry sauce is made today; save 1/2 cup for Friday's dressing.",
+   "Thursday, first: 3 cups cooked turkey + 3 cups roasted vegetables + 1/2 cup cranberry sauce, labeled FRIDAY.",
+   "Thursday, then: 4 guest boxes, each 4-5 oz sliced turkey + 1 hog maw slice + about 1/2 cup vegetables, sauce in a separate cup.",
+   "Label leftovers \"Cooked Thu Nov 26; use by Mon Nov 30 or freeze\". Freeze anything not eaten within 3-4 days.",
+   "Friday: turkey and roasted vegetable rice bowls, then a pack and freezer audit."],
+  days:[
+   {d:"Mon",date:"Nov 23",
+    dn:{t:"Lemon-herb chicken tray with broccoli and brown rice",time:"45 min. 10 min prep, 30 min roast, rice per package. Oven at 425°F.",
+     yield:"4 hearty dinners + 2 cups cooked chicken reserved",shares:"Reserve 2 cups chicken for Tuesday's soup.",
+     pull:["3 lb boneless skinless chicken thighs","1 1/2 lb broccoli florets","1 yellow onion, sliced","1 cup dry brown rice","1 lemon (zest and juice)","3 garlic cloves, minced","2 Tbsp olive oil","1 tsp dried oregano","Kosher salt + black pepper"],
+     steps:["Start brown rice according to package directions (typically 35-45 min). Heat oven to 425°F.","Toss chicken with lemon, garlic, 1 Tbsp oil, oregano, salt and pepper; broccoli and onion with remaining oil. Spread on large trays so broccoli is not crowded.","Roast chicken about 25-30 min until the thickest part reads 165°F; roast broccoli about 18-25 min until browned.","Immediately reserve 2 cups cooked chicken for Tuesday, then serve four plates with rice and broccoli. Cool reserved chicken quickly in a shallow covered container."],
+     note:"Make the lemon chicken once; the Tuesday soup uses its reserved cooked meat."}},
+   {d:"Tue",date:"Nov 24",
+    dn:{t:"Chicken, white bean and kale soup",time:"35 min. 10 min prep, 25 min cook.",
+     yield:"4 generous bowls, optional lunch leftovers",shares:"Uses Monday's reserved chicken.",
+     pull:["2 cups cooked Monday chicken, chopped","2 x 15-oz cans cannellini beans, drained","6 cups low-sodium chicken broth","1 yellow onion, diced","3 carrots, diced","3 celery ribs, diced","3 garlic cloves, chopped","4 cups chopped kale","1/2 lemon, juiced","1 Tbsp olive oil","Parsley, salt + pepper"],
+     steps:["Sauté onion, carrots and celery in oil over medium heat 6-8 min. Add garlic for 30 sec.","Add broth and beans; simmer 12-15 min, until vegetables are tender.","Add reserved cooked chicken and kale, simmer 4-5 min until heated through, then finish with lemon, parsley and pepper.","Refrigerate any soup in shallow containers within 2 hr."],
+     note:"Mash 1/2 cup of the beans against the pan to thicken without cream."}},
+   {d:"Wed",date:"Nov 25",
+    dn:{t:"Potato, mushroom and kale frittata with apple-carrot slaw",time:"40 min. 15 min prep, 25 min cook. Oven at 375°F.",
+     yield:"4 portions",shares:"Same potatoes, onions, kale and apples as the holiday.",
+     pull:["8 eggs","1 lb Yukon Gold potatoes, small dice","8 oz mushrooms, sliced","1 yellow onion, diced","2 cups chopped kale","4 oz cheddar, grated","2 Tbsp olive oil","1 apple, julienned","1 carrot, grated","1/2 lemon, juice","Salt + pepper"],
+     steps:["Heat oven to 375°F. Parboil potato cubes 7 min until almost tender; drain well.","In a 10-12 in ovenproof skillet, cook onion and mushrooms in oil 5 min. Add potatoes and kale for 3-4 min.","Beat eggs with pepper, a pinch of salt and grated cheese. Pour over skillet; cook 2 min, then bake 12-16 min until center is set (160°F for an egg dish).","While it bakes, toss grated carrot and apple with 1/2 lemon juice, a drizzle of olive oil and a pinch of salt. Serve immediately."],
+     note:"An easy night before the long roast; the potatoes, onions, kale and apples are reused elsewhere."},
+    cards:[
+     {w:"MAKE AHEAD",t:"Apple-orange cranberry sauce",time:"5 min prep, 15 min simmer. Make at 3:30 PM.",yield:"About 2 1/2 cups",
+      pull:["12 oz fresh cranberries","1 apple, finely diced","1 orange, zested and juiced","1/2 cup apple cider","1/2 cup packed brown sugar","Small pinch salt"],
+      steps:["Combine everything in saucepan; simmer 10-15 min, stirring, until most cranberries pop.","Taste when slightly cooled; add water by tablespoon if too thick or a little sugar if very tart.","Cool promptly and refrigerate Wednesday. Save 1/2 cup sauce for Friday rice bowl dressing."],
+      note:"Make Wednesday: its flavor gets better overnight, and it becomes Friday vinaigrette."},
+     {w:"DESSERT",t:"Cinnamon apple-oat crisp",time:"15 min prep, 35-45 min bake at 350°F. Start at 4:00 PM.",yield:"6-8 dessert servings",
+      pull:["6 medium apples (about 2 1/2-3 lb), sliced","1 cup rolled oats","1/2 cup + 1 Tbsp all-purpose flour","1/2 cup packed brown sugar","6 Tbsp cold unsalted butter, diced","1 tsp ground cinnamon","1/2 lemon, juice","Pinch salt"],
+      steps:["Heat oven to 350°F. Toss apple with lemon, cinnamon, 1 Tbsp flour and 1/4 cup brown sugar. Put in lightly buttered 8x11 in baking dish.","Rub oats, remaining 1/2 cup flour, remaining 1/4 cup brown sugar, cold butter and salt into coarse crumbs. Scatter over apples.","Bake 35-45 min until bubbling and topping browned. Cool then refrigerate Wednesday. Serve at room temp or rewarm Thursday after roasting."],
+      note:"Uses the same apples and brown sugar as the hog maw and cranberry sauce."},
+     {w:"7:00 PM",t:"Dry-brine the turkey (only if plain, unenhanced)",time:"15 min. Turkey card, step 1.",
+      steps:["For an unbrined, unenhanced turkey, dry with paper towels and salt skin and cavity with 3 Tbsp Diamond Crystal kosher salt OR 5 tsp Morton kosher salt.","Set uncovered on a rack or tray on the lowest fridge shelf overnight. Keep at 40°F or below.","Skip the dry salt if the bird is pre-brined or enhanced. Do NOT stuff ahead."]}]},
+   {d:"Thu",date:"Nov 26",
+    dn:{t:"The Keystone Hoggobbler: whole roast turkey with a sausage-and-potato hog maw inside",time:"Production day. Service 6:00 PM; dinner may run later if any internal temperature lags.",
+     yield:"4 Thanksgiving servings + 4 takeaway plates + Friday turkey",shares:"Breast, innermost thigh and hog maw center must ALL reach 165°F",
+     pull:["1 fresh/fully thawed whole turkey, 14-16 lb","1 fully cooked HOT hog maw (Stage 1 below)","3 Tbsp Diamond Crystal kosher salt OR 5 tsp Morton kosher salt (plain, unenhanced turkey only)","4 Tbsp unsalted butter, softened","2 Tbsp chopped fresh sage","1 tsp dried thyme","4 garlic cloves, grated","1 onion, quartered; 2 carrots; 2 celery ribs for the pan","1 cup low-sodium chicken broth"],
+     steps:["Wednesday: dry-brine if plain and unenhanced (see Wednesday).","Preheat to 325°F once hog maw is nearly done. Rub skin with butter, sage, garlic and thyme. Put onion, carrots, celery and 1 cup broth below the rack. Confirm hog maw center is 165°F and still hot.","Place whole cooked hog maw inside the cavity LOOSELY; leave space for heat circulation, do not tightly truss. Put turkey into oven immediately. Do not place additional stuffing in bird.","Begin checking around 4 hours, then frequently: breast, inner thigh/wing region and center of hog maw must ALL be at least 165°F (measure at more than one point; avoid bone). Ordinary 14-18 lb stuffed-turkey charts suggest about 4-4 1/4 hr at 325°F, but do NOT predict a turkey-within-hog-maw cook; it may take longer.","Rest 30-45 min when completely done. Remove whole hog maw, slice crosswise, carve turkey and serve with gravy. If turkey is done but hog maw center is not, separate them and keep cooking the hog maw to 165°F before serving."],
+     note:"Not a USDA-tested construction. A probe thermometer is mandatory. Cook the hog maw completely first and insert it hot only immediately before roasting."},
+    cards:[
+     {w:"STAGE 1 · 6:45 AM",t:"Pennsylvania Dutch sausage-potato hog maw",time:"35 min prep, about 2-3 hr covered bake at 350°F (verify by probe).",yield:"1 small fully cooked hog maw, about 6-8 thin slices",
+      pull:["1 SMALL butcher-cleaned, ready-to-cook pig stomach","1 1/4 lb bulk pork sausage","1 lb Yukon Gold potatoes, 1/2-in dice","1 apple, small dice","1 yellow onion, small dice","1 celery rib, small dice","1 Tbsp finely chopped fresh sage","1 Tbsp chopped parsley","1/2 tsp dried thyme","1 cup low-sodium chicken broth","Black pepper; kitchen twine or skewers"],
+      steps:["Pre-fit the empty cleaned stomach to the turkey cavity before filling; choose a smaller stomach or reduce filling if the fit is tight. Do not wash raw poultry.","Parboil potato 7 min and drain. Brown sausage in skillet until it reaches 160°F; soften onion, celery and apple in the rendered fat. Combine with potato, herbs and pepper. Do not over-salt sausage.","Fill stomach LOOSELY with warm mixture and tie/seal. Place seam-up in covered roasting dish with 1 cup broth. Bake at 350°F until the center reaches 165°F, casing is cooked/tender and potato is soft; allow about 2-3 hr, but use probe, not a clock.","Keep hot; as soon as fully cooked, move entire hog maw into the prepared turkey cavity without packing. Immediately roast the bird at 325°F or hotter. Never assemble ahead or refrigerate stuffed raw turkey."],
+      note:"The sausage-and-potato center stays intact; sage, apple and onion lighten the richness. If it cannot fit loosely, do not force it; safe fallback is to cook and serve the hog maw alongside."},
+     {w:"SIDE",t:"Cider-glazed Brussels sprouts and carrots",time:"10 min prep, 25-35 min roast at 425°F after the turkey comes out.",yield:"6-8 side servings (save 3 cups for Friday if available)",
+      pull:["2 lb Brussels sprouts, halved","1 1/4 lb carrots, cut into coins or batons","2 Tbsp olive oil","1/4 cup apple cider","1 tsp apple cider vinegar","Fresh sage or dried thyme, salt + pepper"],
+      steps:["When turkey comes out, raise oven to 425°F. Dry sprouts well; toss sprouts and carrots with oil, herbs, salt and pepper on two trays.","Roast 25-35 min until browned and tender, turning once. Do not crowd; use two pans for crispy edges.","Simmer cider 3-4 min until reduced by half; mix with vinegar. Toss vegetables lightly before serving. Reserve some for Friday."],
+      note:"Reduce the cider separately so the vegetables roast rather than steam."},
+     {w:"SIDE",t:"Lemon-garlic green beans",time:"10 min prep, 10 min cook.",yield:"6 side servings",
+      pull:["1 1/2 lb trimmed green beans","2 Tbsp unsalted butter","2 garlic cloves, sliced","1 lemon, zest and juice","Salt + black pepper"],
+      steps:["Blanch beans in salted boiling water 3-4 min; drain and plunge briefly in ice water if cooking early.","Before service, melt butter in skillet, soften garlic 30 sec, add beans and toss until hot, 3-4 min.","Finish with lemon zest and juice; season to taste."],
+      note:"Can blanch in advance; finish while gravy simmers."},
+     {w:"SIDE",t:"Cider pan gravy",time:"15 min after turkey comes out.",yield:"About 4 cups",
+      pull:["Up to 2 cups skimmed turkey pan juices (top up with broth if short)","Up to 2 cups low-sodium chicken broth as needed","1/2 cup apple cider","3 Tbsp unsalted butter","1/4 cup all-purpose flour","Black pepper; salt to taste"],
+      steps:["Pour pan juices through a sieve; skim excess fat. Make total liquid about 4 cups with broth including cider.","Melt butter in saucepan, whisk in flour and cook 2 min until pale gold.","Gradually whisk in warm juices/broth and cider. Simmer 5-8 min until it coats a spoon. Taste before adding salt (sausage and drippings can be salty)."],
+      note:"Make the flour-butter base while turkey rests; do not assume a fixed drippings yield."},
+     {w:"FROM WEDNESDAY",t:"Apple-orange cranberry sauce and apple-oat crisp",time:"Set out the cranberry sauce; rewarm the crisp after roasting if desired.",steps:[]}]},
+   {d:"Fri",date:"Nov 27",
+    dn:{t:"Warm turkey and roasted vegetable brown-rice bowls",time:"40 min. 10 min prep, 35-40 min with rice.",
+     yield:"4 dinner bowls",shares:"Uses the FRIDAY turkey, vegetables and cranberry sauce reserved Thursday.",
+     pull:["3 cups reserved Thanksgiving turkey, sliced or shredded","3 cups leftover roasted Brussels/carrots (plus green beans if available)","1 cup dry brown rice","1/2 cup leftover cranberry sauce","1 Tbsp Dijon mustard","1 Tbsp apple cider vinegar","2 Tbsp olive oil","1/2 lemon, juice","1 garlic clove, grated","Salt + pepper"],
+     steps:["Cook brown rice per package. Whisk cranberry sauce, mustard, vinegar, oil, lemon and garlic; thin with 1-2 Tbsp water.","Reheat turkey and roasted vegetables thoroughly to 165°F in a covered skillet with 2-3 Tbsp broth or water.","Spoon over hot rice and drizzle with cranberry dressing. If using leftover sliced hog maw, reheat separately to 165°F and add on the side."],
+     note:"A complete second dinner using the Thursday carve and the vegetables reserved before takeaway packing."}}
+  ],
+  shop:[
+   {sec:"Butcher and meat",items:[["Whole turkey (fresh), 14-16 lb","Fresh or fully thawed; not pre-brined if dry salting. Pickup Tue 24 or Wed 25."],["Pig stomach (hog maw), 1 SMALL cleaned","Ready-to-cook from butcher; confirm it fits the turkey cavity before filling. Preorder now; pickup Wed."],["Bulk pork breakfast sausage, 1 1/4 lb","Plain or sage; fresh Wed, or freeze immediately if bought early. Wed pickup."],["Chicken thighs, boneless skinless, 3 lb","Cook Monday; reserve chicken for soup. Mon pickup."]]},
+   {sec:"Produce",items:[["Broccoli, 1 1/2 lb","Florets; Monday tray. Mon."],["Brussels sprouts, 2 lb","Roast Thursday, use remainder Friday. Mon/Wed."],["Green beans, 1 1/2 lb","Holiday side; Friday extras. Wed."],["Carrots, 3 lb","Soup, frittata slaw, roasting pan and holiday tray. Mon."],["Yellow onions, 5 medium (about 2 lb)","Mon 1, Tue 1, Wed 1, hog maw 1, turkey pan 1."],["Celery, 1 bunch (6+ ribs)","Soup 3, hog maw 1, turkey pan 2."],["Garlic, 2 bulbs","Mon 3 cloves, Tue 3, Wed 2, turkey 4, beans 2, Fri 1."],["Kale, 1 large bunch (6+ cups chopped)","Soup 4 cups, frittata 2 cups."],["Cremini mushrooms, 8 oz","Frittata. Mon/Wed."],["Yukon Gold potatoes, 2 lb","Hog maw 1 lb, frittata 1 lb."],["Apples, 9 medium (about 4 lb)","Hog maw 1, cranberry 1, slaw 1, crisp 6."],["Lemons, 4","Mon 1, Tue 1/2, Wed 1/2, beans 1, crisp 1/2, Friday 1/2."],["Orange, 1","Cranberry sauce."],["Fresh cranberries, 12 oz","Sauce Wednesday; 1/2 cup for Friday dressing."],["Fresh sage, 1 bunch","Hog maw and turkey. Wed."],["Fresh parsley, 1 bunch","Soup, hog maw, finishing. Mon/Wed."]]},
+   {sec:"Dairy and eggs",items:[["Eggs, 1 dozen","8 for Wednesday; 4 spare for breakfasts."],["Sharp cheddar, 4 oz","Deli-cut amount for frittata."],["Unsalted butter, 2 sticks (1/2 lb)","Turkey 4 Tbsp, beans 2, gravy 3, crisp 6 = 15 Tbsp."]]},
+   {sec:"Dry, canned and drinks",chk:[4,5,6],items:[["Brown rice, 1 lb dry","1 cup Mon + 1 cup Fri (about 2 cups total)."],["Cannellini beans, 2 cans (15 oz)","Soup."],["Low-sodium chicken broth, 3 cartons (32 fl oz)","Soup 6 c, hog maw 1 c, turkey pan 1 c, gravy up to 2 c."],["Apple cider, 16 fl oz","Cranberry 1/2 c, gravy 1/2 c, roast glaze 1/4 c; drink the rest."],["Rolled oats, 1 cup (about 3 oz)","Crisp topping; check pantry first."],["All-purpose flour, 1 cup (about 4 oz)","Crisp + gravy; check pantry first."],["Brown sugar, 1 cup packed (about 7 oz)","Cranberry 1/2 c + crisp 1/2 c; check pantry."]]},
+   {sec:"Pantry and supplies",chk:[0,1,2,3,4,5,6,7],items:[["Olive oil, about 3/4 cup","Across weekday meals, vegetables and bowls."],["Kosher salt + black pepper","Note salt brand difference for the turkey dry brine."],["Dried thyme, oregano, cinnamon","Thyme hog maw/turkey; oregano Mon; cinnamon crisp."],["Dijon mustard, 1 Tbsp","Friday dressing."],["Apple cider vinegar, 2 Tbsp","Thursday finish + Friday dressing."],["Kitchen twine or skewers + heavy-duty roasting pan and rack","Hog maw seal and turkey roast."],["Digital probe + instant-read thermometer","Essential for the nested bird; check batteries."],["Takeaway meal containers, 4 + 4 sauce cups + labels","Pack guests; reserve turkey for Friday first."]]}
+  ],
+  prep:[
+   {t:"Before you shop",items:["Order a SMALL ready-cleaned pig stomach from a butcher; fit it to the turkey cavity while empty.","Buy fresh turkey Tuesday or Wednesday, not Monday; dry-brine Wednesday night only if not pre-brined/enhanced.","Check rice, oats, flour, sugar, olive oil, spices, probe thermometers, 4 takeaway containers and sauce cups before purchasing."]},
+   {t:"Sunday 22 · 15 min · book and check",items:["Before evening: order a SMALL ready-cleaned hog maw and 1 1/4 lb bulk sausage; verify butcher pickup Wednesday.","Before evening: reserve a 14-16 lb fresh or fully thawed turkey for Tuesday/Wednesday pickup (fresh only 1-2 days refrigerated before cooking).","Before evening: confirm a 14-16 lb bird fits oven, pan and fridge; locate two probe thermometers and shallow takeaway containers."]},
+   {t:"Monday 23 · 45-60 min · primary shop + cook",items:["Shop: buy dry goods, produce and chicken; inspect pantry before buying duplicate staples.","5:30 PM: start brown rice. Heat oven to 425°F; season chicken, broccoli and onion.","6:00 PM: roast until chicken registers 165°F, about 25-30 min; serve with rice.","Immediately after: set aside 2 cups cooked chicken in a shallow container; chill within 2 hours for Tuesday soup."]},
+   {t:"Tuesday 24 · 40 min · soup + inventory",items:["5:45 PM: simmer broth, onion, celery and carrots with cannellini beans; add Monday chicken and kale.","6:15 PM: finish with lemon and parsley; serve.","After dinner: wash/trim green beans and Brussels only if able to keep dry and cold; confirm holiday pickups."]},
+   {t:"Wednesday 25 · 90 min active · mise en place",items:["By afternoon: collect FRESH turkey, hog maw, sausage, beans and sage. Keep poultry and pork at 40°F or colder.","3:30 PM: make cranberry-apple-orange sauce (15 min); refrigerate in a shallow container.","4:00 PM: assemble and bake apple oat crisp (40 min); cool, cover, refrigerate.","5:00 PM: make frittata and apple-carrot slaw for dinner; wash and dry holiday vegetables.","7:00 PM: if plain/unenhanced, dry-brine turkey; refrigerate uncovered on a tray on the bottom shelf. Do NOT stuff ahead.","7:20 PM: dice hog maw onion/celery, measure herbs, set out roasting pan, labels and containers; keep pork refrigerated."]},
+   {t:"Thursday 26 · 6:00 PM service · run of show",items:["6:45 AM: prepare raw small stomach and filling; parboil potato, brown sausage to 160°F, soften onion/celery/apple.","7:30 AM: fill stomach loosely, seal and place covered at 350°F with broth. Bake until center 165°F and casing tender; allow about 2-3 hr, not a guarantee.","9:45-10:30 AM: once hog maw is fully 165°F and still hot, fit it LOOSELY inside the cold prepared turkey. Immediately place turkey in a preheated 325°F oven.","2:30 PM onward: check turkey breast, innermost thigh/wing area and middle of hog maw. Every spot must hit 165°F; timing for a nested bird is not validated.","4:30-5:15 PM target: when fully done, remove and rest 30-45 min. If done early, safely hot-hold at 140°F+ or chill portions promptly; do not leave it out.","After turkey exits: raise oven to 425°F; roast Brussels/carrot tray 25-35 min. Finish gravy and green beans on stove; set out cranberry sauce.","5:40 PM: remove hog maw after verifying center 165°F. Slice into rounds, carve turkey, transfer to platter; rewarm crisp if desired.","6:00 PM: serve; dinner may run later if any internal temperature lags.","Within 2 hr of cooking/serving: reserve 3 cups turkey for Friday; portion remaining leftovers into shallow containers, label and refrigerate promptly."]},
+   {t:"Leftover allocation · before you hand out boxes",items:["FIRST RESERVE: 3 cups cooked turkey + 3 cups roasted vegetables + 1/2 cup cranberry sauce, labeled FRIDAY.","PREPARE 4 GUEST BOXES: each 4-5 oz sliced turkey + 1 hog maw slice + about 1/2 cup vegetables. Sauce in separate cup.","REFRIGERATE: pack in shallow containers within 2 hours; label \"Cooked Thu Nov 26; use by Mon Nov 30 or freeze\".","FREEZE EXTRAS: freeze extra carved turkey and hog maw after chilling promptly; thaw safely in refrigerator, reheat to 165°F."]},
+   {t:"Friday 27 · 40 min · leftover service",items:["5:35 PM: start 1 cup brown rice; whisk cranberry-Dijon vinaigrette.","6:05 PM: reheat reserved turkey and vegetables to 165°F; assemble bowls on hot rice.","After dinner: freeze any leftover Thursday turkey/hog maw not destined to be eaten within 3-4 days of Thursday."]}
+  ],
+  safety:[
+   "The core of the fully cooked hog maw must read at least 165°F before it enters the raw turkey, and must again reach 165°F after roasting inside the bird. Verify turkey breast and inner thigh/wing areas are also 165°F.",
+   "This nested hog-maw-in-turkey construction is not covered by USDA roast timing charts; the 14-18 lb stuffed turkey chart (about 4-4 1/4 hr at 325°F) is only a starting reference. Never use time alone as doneness proof.",
+   "Stuff turkey only immediately before roasting and place in an oven at 325°F or above. If the hog maw cannot fit loosely inside the turkey, do not force it; serve safely alongside instead.",
+   "Buy a fresh turkey 1-2 days before cooking (Tuesday or Wednesday). A frozen 14-16 lb turkey generally needs about 3-4 days in a 40°F or colder refrigerator; if timing is short, use a proper cold-water thaw and roast immediately after thawing.",
+   "No washing raw turkey; prevent cross-contamination with cleaned boards, hands and surfaces. Keep raw pork and turkey at 40°F or colder.",
+   "Portion leftovers into shallow containers and refrigerate within 2 hr; reheat to 165°F. Use refrigerated leftovers within 3-4 days (Thu to Mon), otherwise freeze.",
+   "Keep hot foods at 140°F or hotter if holding early. If any part is below 165°F at service, keep cooking; dinner time is flexible."]
+},
+{ id:"2026-11-30-cozy", start:"2026-11-30", label:"Week of Nov 30", theme:"Cozy Recovery",
+  pills:["Feel-better week","One grocery order","Weeknights ≤ 35 min"],
+  todaySub:"Tap a day. Monday is just tonight's soup; the full plan starts Tuesday. Lunch is last night's dinner, packed at the same size.",
+  weekSub:"Built for a sick week: one grocery order, no Sunday prep day, weeknight dinners in 20 to 35 minutes. Garlic, ginger, lemon and greens run through every day, and every dinner makes tomorrow's lunches.",
+  prepSub:"No big prep day this week, just small 5 to 10 minute jobs. Tap to check off.",
+  budget:"About $240 to $280 for Tuesday to Sunday, plus about $40 for tonight's soup if you buy all of it. Delivery fees are extra.",
+  shopDay:"One order: place it tonight for Tuesday morning delivery or curbside pickup.",
+  feature:{t:"Feel-better kitchen",items:[
+   "No food cures a cold, but warm fluids, steady protein and rest help you recover. This week leans on soup, stews and tea.",
+   "Vitamin C every day: lemons, oranges, clementines, kiwi, bell peppers and broccoli.",
+   "Zinc and protein: beef, chicken, turkey, shrimp, eggs, chickpeas and pumpkin seeds.",
+   "Omega-3s from Tuesday's salmon. Garlic, ginger and turmeric for warmth and flavor.",
+   "Shortcuts on purpose: microwave brown rice, frozen vegetables and berries, peeled hard-boiled eggs. Nothing needs a knife for more than 10 minutes."]},
+  leftovers:[
+   "Monday soup becomes Tuesday's lunches. Freeze any extra in 2-cup containers for another rough day.",
+   "Tuesday salmon becomes Wednesday's lunches. Wednesday stir-fry becomes Thursday's.",
+   "Thursday burrito bowls become Friday's lunches. Pack lettuce, avocado and yogurt separately.",
+   "Friday fried rice becomes Saturday's lunch. Saturday chicken becomes Sunday's lunch.",
+   "Sunday's stew becomes Monday Dec 7 lunches. Pack them before you serve dinner.",
+   "Use cooked leftovers within 3 to 4 days and reheat to 165°F."],
+  days:[
+   {d:"Mon",date:"Nov 30",
+    dn:{t:"Lemon ginger chicken soup with chickpeas and spinach",time:"About 30 min. Active 10 min. One big pot.",
+     yield:"About 12 cups: tonight's dinner + Tuesday's lunches",
+     her:"2.5 cups soup · ~350 kcal, 35 g",his:"3.5 cups soup + 1 cup brown rice · ~705 kcal, 54 g",
+     shares:"Shares ginger, garlic, lemon, chickpeas and spinach with the rest of the week.",
+     pull:["1.5 lb boneless skinless chicken thighs","2 quarts low-sodium chicken broth","1 onion, diced","3 carrots, diced","2 celery stalks, diced","6 garlic cloves, sliced","1 Tbsp grated fresh ginger","1 tsp ground turmeric (optional)","1 can (15 oz) chickpeas, drained","5 oz baby spinach","2 lemons (1 juiced, 1 for serving)","2 Tbsp olive oil","Salt, black pepper, pinch of chili flakes"],
+     steps:["Warm the oil in a big pot over medium heat. Cook the onion, carrots and celery for 5 min.","Add the garlic, ginger and turmeric and stir for 1 min, until fragrant.","Add the broth and the whole chicken thighs. Bring to a simmer and cook 18 to 20 min, until the chicken reaches 165°F.","Shred the chicken with two forks right in the pot. Stir in the chickpeas and spinach until the spinach wilts.","Off the heat, add the juice of 1 lemon, salt, pepper and a pinch of chili flakes."],
+     tip:"Black pepper with the turmeric helps. Keep his rice in a separate container so it doesn't soak up the broth. Lemon wedges on the side."},
+    cards:[
+     {w:"ANY TIME",t:"Feel-better ginger, lemon and honey tea",time:"5 min. Makes 2 mugs.",
+      pull:["1-inch piece fresh ginger, thinly sliced (no need to peel)","2.5 cups water","1/2 lemon","2 tsp honey"],
+      steps:["Simmer the ginger in the water for 5 min.","Pour into 2 mugs. Off the heat, squeeze in the lemon and stir in the honey."],
+      note:"Add a pinch of turmeric and black pepper if you like. Make it as often as you want; it uses the same ginger and lemons as the week's meals."}]},
+   {d:"Tue",date:"Dec 1",her:"~1,345 kcal, 106 g",his:"~2,620 kcal, 174 g",
+    b:["Greek yogurt bowl with berries, walnuts and honey","5 minutes. Thaw the berries 1 minute in the microwave if you like them soft.","1 cup yogurt, 1/2 cup berries, 1 Tbsp walnuts, 1 tsp honey (~275 kcal, 24 g)","1.5 cups yogurt, 1 cup berries, 1/4 cup walnuts, 1 Tbsp honey, 1 banana (~680 kcal, 42 g)"],
+    l:["Leftover lemon ginger chicken soup"],
+    s:["Clementines, almonds and string cheese","","2 clementines, 1/2 oz almonds, 1 string cheese (~235 kcal, 11 g)","2 clementines, 1 oz almonds, 2 string cheese (~395 kcal, 21 g)"],
+    dn:{t:"Sheet-pan lemon-ginger salmon with broccoli and sweet potatoes",time:"Active 10 min, total 35 min. One large sheet pan, oven at 425°F.",
+     her:"5 oz salmon, 1.5 cups broccoli, 3 oz sweet potato · ~485 kcal, 36 g",his:"8 oz salmon, 2 cups broccoli, 8 oz sweet potato · ~840 kcal, 57 g",
+     shares:"Shares ginger, garlic and lemon with Monday; sweet potatoes with Saturday's hash.",
+     pull:["1.75 lb salmon, cut into 2 pieces of 5 oz and 2 of 8 oz","1.5 lb sweet potatoes, 3/4-inch cubes","2 lb broccoli florets","3 Tbsp olive oil","1 lemon, zested and juiced","1 Tbsp grated fresh ginger","3 garlic cloves, grated","1 tsp honey","Salt + pepper"],
+     steps:["Heat the oven to 425°F. Toss the sweet potatoes with 1 Tbsp oil, salt and pepper on a foil-lined sheet pan; roast 12 min.","Meanwhile stir 1 Tbsp oil, the lemon zest, 1 Tbsp lemon juice, ginger, garlic, honey and 1/2 tsp salt.","Toss the broccoli with the last 1 Tbsp oil and a pinch of salt. Push the potatoes to the edges, add the broccoli and salmon (skin side down) and spoon the ginger mix over the fish.","Roast 12 to 15 min, until the salmon flakes and reaches 145°F. Squeeze the rest of the lemon over everything."],
+     tip:"If the pan is crowded, use two pans so the vegetables roast instead of steam. Reheat lunch at 50% power for 90 seconds, or eat the salmon cold over spinach."}},
+   {d:"Wed",date:"Dec 2",her:"~1,475 kcal, 113 g",his:"~2,930 kcal, 189 g",
+    b:["Spinach and feta scramble with an orange","4 minutes in a nonstick pan with cooking spray. Wilt a handful of spinach, add eggs and whites, crumble feta on top.","2 eggs + 1/2 cup whites, spinach, 1/2 oz feta, 1 orange (~310 kcal, 29 g)","4 eggs + 1/2 cup whites, spinach, 1 oz feta, 1/2 avocado, 2 warm corn tortillas, 1 orange (~755 kcal, 48 g)"],
+    l:["Leftover salmon, broccoli and sweet potatoes"],
+    s:["Hummus with carrots, pepper strips and string cheese","","3 Tbsp hummus, veg sticks, 1 string cheese (~225 kcal, 11 g)","1/2 cup hummus, veg sticks, 2 string cheese (~490 kcal, 23 g)"],
+    dn:{t:"Ginger-garlic beef and vegetable stir-fry with brown rice",time:"Active 20 min, total 25 min. Large skillet or wok.",
+     her:"5 oz beef, 1.5 cups vegetables, 1/2 cup rice · ~455 kcal, 37 g",his:"8 oz beef, 2 cups vegetables, 1.5 cups rice · ~845 kcal, 61 g",
+     shares:"Shares ginger, garlic and soy with Friday; brown rice with Thursday and Friday.",
+     pull:["1.75 lb sirloin steak","Two 16 oz bags frozen stir-fry vegetables","1 bell pepper, sliced","4 garlic cloves, minced","1 Tbsp grated fresh ginger","1/4 cup low-sodium soy sauce or tamari","1 Tbsp honey","1 Tbsp rice vinegar (or lemon juice)","2 tsp cornstarch","2 Tbsp oil + 1 tsp toasted sesame oil","3 green onions, sliced","4 cups cooked brown rice (2 pouches)","Pinch of chili flakes"],
+     steps:["Freeze the steak 15 min so it slices easily, then slice thin across the grain. Toss with 1 Tbsp soy and the cornstarch.","Whisk the sauce: the rest of the soy, honey, vinegar, sesame oil, chili flakes and 1/4 cup water.","Heat 1 Tbsp oil on high. Sear the beef in 2 batches, 1 to 2 min per side; move to a plate.","Add 1 Tbsp oil, the frozen vegetables and the pepper. Cook 5 to 6 min, until hot and the water is gone. Add garlic and ginger for 30 seconds.","Return the beef, pour in the sauce and toss 1 min until glossy. Top with green onions; serve over warm rice."],
+     tip:"Don't crowd the beef or it steams. Pack the rice and stir-fry in one container; reheat 90 seconds."}},
+   {d:"Thu",date:"Dec 3",her:"~1,405 kcal, 109 g",his:"~2,935 kcal, 201 g",
+    b:["Ginger-berry protein smoothie","Blend 1 minute: Greek yogurt, almond milk, frozen berries, a handful of spinach, 1/2 tsp grated ginger, chia.","1 cup yogurt, 1/2 cup almond milk, 1 cup berries, spinach, 1 Tbsp chia (~320 kcal, 27 g)","1.5 cups yogurt, 1 cup almond milk, 1 cup berries, banana, spinach, 1 Tbsp chia, 2 Tbsp almond butter (~715 kcal, 47 g)"],
+    l:["Leftover beef stir-fry and rice"],
+    s:["Edamame with sea salt and a clementine","Microwave frozen edamame with 1 Tbsp water, covered, 2 to 3 min; salt.","1/2 cup edamame, 1 clementine (~130 kcal, 9 g)","1 cup edamame, 1 oz almonds, 1 clementine (~390 kcal, 24 g)"],
+    dn:{t:"Turkey and black bean burrito bowls",time:"Active 20 min, total 20 min. One skillet.",
+     her:"4 oz turkey, 1/2 cup beans, 1/2 cup rice, lettuce, salsa, 1/4 avocado, 2 Tbsp yogurt · ~500 kcal, 36 g",his:"8 oz turkey, 3/4 cup beans, 1 cup rice, lettuce, salsa, 1/2 avocado, 1 oz cheddar · ~985 kcal, 69 g",
+     shares:"Shares peppers, onion, garlic and brown rice with Wednesday; yogurt and avocado with breakfasts.",
+     pull:["1.5 lb 93% lean ground turkey","1 onion, diced","1 bell pepper, diced","2 garlic cloves, minced","2 tsp chili powder, 1 tsp cumin, 1/2 tsp smoked paprika, 1/2 tsp salt","2 cans (15 oz) black beans, drained","1 cup salsa, plus more to serve","3 cups cooked brown rice","1 romaine heart, shredded","1.5 avocados","1/4 cup Greek yogurt","2 oz shredded cheddar","1/2 lemon","1 Tbsp olive oil"],
+     steps:["Cook the onion and pepper in the oil for 5 min. Add the turkey and break it up as it browns, 6 to 7 min, until no pink remains (165°F).","Stir in the garlic, spices, beans, 1/2 cup salsa and 1/4 cup water. Simmer 3 min, then squeeze in the lemon.","Warm the rice. Build bowls: rice, lettuce, turkey and beans, salsa, avocado, then yogurt for her and cheddar for him."],
+     tip:"For lunch, pack the lettuce, salsa and yogurt in separate cups and slice the avocado at the office. Reheat only the turkey, beans and rice."}},
+   {d:"Fri",date:"Dec 4",her:"~1,425 kcal, 117 g",his:"~2,890 kcal, 209 g",
+    b:["Cottage cheese bowl with kiwi and pumpkin seeds","2 minutes. Slice the kiwi with the skin on or scoop it out.","1 cup cottage cheese, 1 kiwi, 1 Tbsp pumpkin seeds (~275 kcal, 28 g)","1.5 cups cottage cheese, 2 kiwis, 3 Tbsp pumpkin seeds, 1 banana, 1 Tbsp honey (~675 kcal, 46 g)"],
+    l:["Leftover turkey burrito bowl"],
+    s:["Apple and string cheese","","1 apple, 1 string cheese (~175 kcal, 7 g)","1 apple, 2 string cheese, 2 Tbsp almond butter (~445 kcal, 21 g)"],
+    dn:{t:"Ginger shrimp fried rice with eggs and peas",time:"Active 20 min, total 20 min. Large skillet or wok.",
+     her:"6 oz shrimp, 1 egg, 3/4 cup rice, 1/2 cup vegetables · ~475 kcal, 46 g",his:"10 oz shrimp, 1 egg, 1.5 cups rice, 3/4 cup vegetables · ~785 kcal, 73 g",
+     shares:"Shares ginger, garlic, soy, green onions and brown rice with Wednesday.",
+     pull:["2 lb frozen raw shrimp, peeled and deveined, thawed","4 eggs","4.5 cups cooked brown rice (cold is best)","16 oz frozen peas and carrots","4 green onions, sliced (white and green kept apart)","3 garlic cloves, minced","1 Tbsp grated fresh ginger","3 Tbsp low-sodium soy sauce or tamari","2 tsp toasted sesame oil","2 Tbsp oil","Lemon wedges"],
+     steps:["Pat the shrimp very dry and salt lightly. Heat 1 Tbsp oil on high; cook the shrimp 1 to 2 min per side, just until pink. Move to a plate.","Scramble the eggs in the same pan, about 1 min; add to the shrimp.","Add 1 Tbsp oil, the peas and carrots, the white parts of the green onions, garlic and ginger. Cook 3 min.","Add the rice, press it flat and let it crisp 2 min, then stir. Add the soy and sesame oil.","Fold the shrimp and eggs back in and toss 1 min. Top with green onions and a squeeze of lemon."],
+     tip:"Pull the shrimp the moment they curl into a C; they finish in the rice. Reheat lunch 60 to 90 seconds, no longer."}},
+   {d:"Sat",date:"Dec 5",her:"~1,420 kcal, 131 g",his:"~2,830 kcal, 229 g",
+    b:["Sweet potato and pepper hash with eggs (25 min)","Cook diced sweet potato in 1 tsp oil, covered, 8 min. Add diced pepper and onion 4 min. Make 2 wells and cook the eggs, or scramble them in with the whites.","3 oz sweet potato, veg, 2 eggs + 1/2 cup whites (~365 kcal, 27 g)","8 oz sweet potato, veg, 4 eggs + 1/2 cup whites, 1/2 avocado (~750 kcal, 44 g)"],
+    l:["Leftover shrimp fried rice"],
+    s:["Cottage cheese with pear and cinnamon","","1/2 cup cottage cheese, 1/2 pear (~140 kcal, 12 g)","1 cup cottage cheese, 1 pear, 1/4 cup walnuts (~470 kcal, 29 g)"],
+    dn:{t:"Turmeric-yogurt chicken with roasted cauliflower and crispy chickpeas",time:"Weekend: active 15 min, total 45 min plus 15 min to marinate. Two sheet pans, oven at 425°F.",
+     her:"6 oz chicken, 1.5 cups cauliflower, 1/3 cup chickpeas, 2 Tbsp yogurt sauce · ~440 kcal, 46 g",his:"10 oz chicken, 2 cups cauliflower, 1 cup chickpeas, 1/4 cup yogurt sauce · ~825 kcal, 83 g",
+     shares:"Shares turmeric, ginger, garlic, chickpeas and lemon with Monday's soup; yogurt with breakfasts.",
+     pull:["2 lb boneless skinless chicken thighs","1/2 cup Greek yogurt for the marinade + 3/4 cup for the sauce","1 tsp turmeric, 1 tsp cumin, 1 tsp smoked paprika","4 garlic cloves, grated","1 Tbsp grated fresh ginger","1 lemon","1 large head cauliflower, in florets","2 cans (15 oz) chickpeas, drained and patted dry","1 red onion, in wedges","3 Tbsp olive oil","Salt, pepper, parsley"],
+     steps:["Mix 1/2 cup yogurt, turmeric, cumin, paprika, 3 garlic cloves, ginger, juice of 1/2 lemon and 1 tsp salt. Coat the chicken and rest 15 min (or all day in the fridge).","Heat the oven to 425°F. Toss the cauliflower, chickpeas and red onion with the oil, salt and pepper. Spread over 2 foil-lined pans and roast 10 min.","Nestle the chicken onto the pans, shaking off extra marinade. Roast 22 to 25 min, until the chicken reaches 175°F and the edges char.","Sauce: 3/4 cup yogurt, 1 grated garlic clove, the rest of the lemon juice and a pinch of salt. Finish with parsley."],
+     tip:"Turmeric stains, so line the pans with foil. For Sunday's lunch, pack the sauce in a cup and reheat the chicken and vegetables 90 seconds."}},
+   {d:"Sun",date:"Dec 6",her:"~1,465 kcal, 119 g",his:"~2,760 kcal, 204 g",
+    b:["Berry overnight oats with Greek yogurt","Mix Saturday night in a pint jar: oats, yogurt, almond milk, chia. Top with berries for her; banana and almond butter for him.","1/3 cup oats, 3/4 cup yogurt, 1/2 cup almond milk, 1 Tbsp chia, 1/2 cup berries (~340 kcal, 23 g)","2/3 cup oats, 1 cup yogurt, 1 cup almond milk, 1 Tbsp chia, banana, 2 Tbsp almond butter (~755 kcal, 41 g)"],
+    l:["Leftover turmeric chicken and cauliflower"],
+    s:["Hard-boiled eggs and an orange","Store-bought peeled eggs.","2 eggs, 1 orange (~200 kcal, 13 g)","3 eggs, 1 orange, 1 oz almonds (~435 kcal, 25 g)"],
+    dn:{t:"Mediterranean beef and vegetable stew with potatoes and spinach",time:"Weekend: active 25 min, total about 2 hr 15 min, mostly hands-off. Dutch oven at 325°F (or Instant Pot).",
+     yield:"Sunday dinner + Monday Dec 7 lunches",
+     her:"1.75 cups stew (about 6 oz beef) · ~485 kcal, 37 g",his:"2.75 cups stew (about 9 oz beef) · ~745 kcal, 55 g",
+     shares:"Shares onion, carrots, garlic and spinach with Monday's soup; crushed tomatoes and thyme are the only new flavors.",
+     pull:["2 lb beef chuck, trimmed, in 1.5-inch cubes","2 Tbsp olive oil","1 onion, diced","4 carrots, in 1-inch pieces","5 garlic cloves, sliced","2 Tbsp tomato paste","1 can (28 oz) crushed tomatoes","2 cups low-sodium broth","1.5 lb Yukon Gold potatoes, in 1.5-inch chunks","1 tsp dried thyme, 1 tsp dried oregano, 2 bay leaves","1.5 tsp salt + black pepper","3 cups baby spinach","1 lemon (zest) + parsley"],
+     steps:["Heat the oven to 325°F. Pat the beef dry and season with 1 tsp salt and pepper. Brown it in the oil in 2 batches, about 4 min each; set aside.","Cook the onion and carrots 4 min. Add the garlic and tomato paste and stir 1 min.","Add the tomatoes, broth, herbs, bay leaves, the beef and its juices. Bring to a simmer, cover and bake 1 hour.","Stir in the potatoes and 1/2 tsp salt. Cover and bake 50 to 60 min more, until the beef is fork-tender.","Remove the bay leaves. Stir in the spinach until wilted; finish with lemon zest and parsley."],
+     note:"Instant Pot: brown the beef on Sauté, add everything except the spinach, cook 35 min on high pressure and let it release naturally for 15 min. Then stir in the spinach.",
+     tip:"Pack Monday's two lunches before you serve. Stew tastes even better the next day."}}
+  ],
+  shop:[
+   {sec:"Tonight's soup (Monday)",items:[["Chicken thighs, boneless skinless, 1.5 lb","Skip anything you already have."],["Low-sodium chicken broth, 2 quarts",""],["Yellow onion, 1",""],["Carrots, 3",""],["Celery, 2 stalks",""],["Fresh ginger, 1 thumb","Buy a big hand of it: it's used all week."],["Garlic, 1 head",""],["Baby spinach, 5 oz",""],["Lemons, 2",""],["Chickpeas, 1 can (15 oz)",""]]},
+   {sec:"Produce",items:[["Lemons, 4","Salmon, burrito bowls, chicken, stew and tea."],["Fresh ginger, 1 large hand (about 4 oz)","Salmon, stir-fry, smoothie, fried rice, chicken, tea."],["Garlic, 2 heads","Or a jar of peeled cloves."],["Broccoli florets, 2 lb","Tuesday."],["Sweet potatoes, 4 medium (about 2.5 lb)","Tuesday dinner and Saturday hash."],["Bell peppers, 4","Stir-fry, bowls, hash, snack sticks."],["Yellow onions, 3","Bowls, hash, stew."],["Red onion, 1","Saturday chicken."],["Carrots, 2 lb bag","Stew and snack sticks."],["Green onions, 1 bunch","Stir-fry and fried rice."],["Baby spinach, 10 oz","Scramble, smoothie, stew."],["Cauliflower, 1 large head","Saturday."],["Romaine hearts, 1 pack","Thursday bowls."],["Yukon Gold potatoes, 1.5 lb","Sunday stew."],["Avocados, 3 (mixed ripeness)","Wednesday, Thursday, Saturday."],["Fresh parsley, 1 bunch","Saturday and Sunday finish."],["Oranges, 4","Wednesday breakfast, Sunday snack."],["Clementines, 1 small bag","Tuesday and Thursday snacks."],["Kiwis, 3","Friday breakfast."],["Apples, 2","Friday snack."],["Pears, 2","Saturday snack."],["Bananas, 5","His breakfasts."]]},
+   {sec:"Meat and seafood",items:[["Salmon fillets, 1.75 lb","Tuesday. Cook within 1 to 2 days of delivery."],["Sirloin steak, 1.75 lb","Wednesday."],["Ground turkey, 93% lean, 1.5 lb","Thursday."],["Raw shrimp, peeled and deveined, 2 lb frozen","Friday. Thaw Thursday night."],["Chicken thighs, boneless skinless, 2 lb","Saturday. Freeze on arrival; thaw Thursday night."],["Beef chuck (or stew meat), 2 lb","Sunday. Freeze on arrival; thaw Friday night."]]},
+   {sec:"Dairy and eggs",items:[["Plain 2% Greek yogurt, two 32 oz tubs + one 16 oz","Breakfasts, smoothie, chicken marinade and sauce."],["Large eggs, 18-count","Scramble, fried rice, hash."],["Peeled hard-boiled eggs, 6-pack","Sunday snack."],["Liquid egg whites, 16 oz","Wednesday and Saturday breakfasts."],["2% cottage cheese, 32 oz","Friday breakfast, Saturday snack."],["Crumbled feta, 4 oz","Wednesday scramble."],["String cheese, 12-pack","Snacks."],["Shredded sharp cheddar, small bag","His burrito bowls."],["Unsweetened almond milk, 1 quart","Smoothie and overnight oats."]]},
+   {sec:"Pantry and canned",chk:[9,10,11,12,13,14,15,16,17],items:[["Black beans, 2 cans (15 oz)","Thursday."],["Chickpeas, 2 cans (15 oz)","Saturday."],["Crushed tomatoes, 1 can (28 oz)","Sunday."],["Tomato paste, 1 small can",""],["Low-sodium broth, 1 quart","Sunday stew (2 cups)."],["Brown rice microwave pouches, 7 (about 14 cups)","Monday, Wednesday, Thursday, Friday."],["Salsa, 16 oz jar","Thursday."],["Hummus, 10 oz","Wednesday snack."],["Corn tortillas, small pack","His Wednesday breakfast."],["Low-sodium soy sauce or tamari","Stir-fry and fried rice."],["Toasted sesame oil",""],["Rice vinegar",""],["Cornstarch",""],["Honey",""],["Rolled oats","Sunday."],["Chia seeds",""],["Walnuts, almonds and pumpkin seeds, small bags",""],["Almond butter",""]]},
+   {sec:"Frozen",items:[["Mixed berries, 2 lb bag","Tuesday, Thursday, Sunday."],["Stir-fry vegetables, two 16 oz bags","Wednesday."],["Peas and carrots, 16 oz bag","Friday."],["Shelled edamame, 12 oz bag","Thursday snack."]]},
+   {sec:"Spices and oil",chk:[0,1],items:[["Turmeric, cumin, chili powder, smoked paprika, thyme, oregano, cinnamon, bay leaves, chili flakes","Check what's in the cupboard."],["Olive oil, salt and black pepper",""]]}
+  ],
+  prep:[
+   {t:"Monday night · 10 min",items:["Place one grocery order for Tuesday morning delivery or curbside pickup.","After dinner, pack two soup lunches (hers 2.5 cups; his 3.5 cups with rice in a separate container).","Freeze any extra soup in 2-cup containers."]},
+   {t:"Tuesday · when the order arrives · 10 min",items:["Freeze the chicken thighs and beef chuck right away (they're for Saturday and Sunday). The shrimp goes straight into the freezer too.","Salmon, sirloin and turkey stay in the fridge.","Freeze half the ginger: frozen ginger grates easily without peeling.","Optional, if you feel up to it: cut carrot and pepper sticks for Wednesday's snack."]},
+   {t:"Small jobs later in the week",items:["Wednesday: freeze the sirloin for 15 min before slicing.","Thursday night: move the shrimp and chicken thighs to the fridge.","Friday night: move the beef chuck to the fridge.","Saturday morning: marinate the chicken in the turmeric yogurt if you're up early.","Saturday night: mix Sunday's overnight oats in 2 pint jars.","Sunday: pack Monday Dec 7 lunches from the stew before serving."]}
+  ],
+  thaw:[["Thursday","Shrimp and chicken thighs","Friday and Saturday"],["Friday","Beef chuck","Sunday"]]
+},
+{ id:"2026-11-30", label:"Saved for later", theme:"Aegean Islands", doc:"https://claude.ai/artifact/Xu8A2zm7XKqH4GXAxGB4PZ",
+  intro:"Greek-island flavors of lemon, oregano, feta, olives and dill. Weeknight dinners take 25 to 40 minutes after prep on Sunday and Monday. Each dinner makes tomorrow's lunches.",
+  budget:"About $270 to $320 for the week.", shopDay:"Shop Sunday morning, Nov 29, soon after the store opens.",
+  days:[
+   {d:"Mon",date:"Nov 30",her:"~1,320 kcal, 112 g",his:"~2,565 kcal, 201 g",
+    b:["Spinach, pepper and feta egg bites","Made Sunday. Reheat 30 to 45 seconds; serve with berries. Save 4 bites for Tuesday's snack.","3 egg bites, 1 cup berries (~330 kcal, 27 g)","5 egg bites, 1 cup berries, 1 banana (~605 kcal, 45 g)"],
+    l:["Tuna and white bean salad (made Sunday)","Tuna, cannellini, cucumber, cherry tomatoes, red onion, parsley; olive oil, lemon, oregano. Spinach packed separately.","1 can tuna, 1/2 cup beans, veg, 2 cups spinach, 2 tsp oil (~340 kcal, 33 g)","2 cans tuna, 1 cup beans, veg, spinach, 1 Tbsp oil, 1/2 cup quinoa (~705 kcal, 66 g)"],
+    s:["Apple and string cheese","","1 apple, 1 string cheese (~175 kcal, 7 g)","Apple, 1 string cheese, 2 Tbsp almond butter (~365 kcal, 14 g)"],
+    dn:{t:"Chicken souvlaki bowls with Greek salad, tzatziki and quinoa",time:"Active 25 min, total 30 min. Sheet pan under the broiler.",shares:"Shares cucumber, tomato, red onion, feta and lemon with today's lunch.",
+     steps:["Heat the broiler, rack 6 inches from the heat. Spread the marinated chicken on a foil-lined sheet pan.","Broil 10 to 12 min, turning once, to 175°F.","Toss the prepped cucumber, pepper and red onion with 1 pint halved cherry tomatoes and 8 sliced olives; dress with 1 Tbsp oil, 1 Tbsp red wine vinegar, 1/2 tsp oregano; top with 3 oz feta.","Warm 3 cups quinoa. Build bowls: quinoa, chicken, salad, tzatziki."],
+     her:"5 oz chicken, 1/3 cup quinoa, 1.5 cups salad (1/2 oz feta), 3 Tbsp tzatziki · 475 kcal, 45 g",his:"8 oz chicken, 1 cup quinoa, 2 cups salad (1 oz feta), 1/4 cup tzatziki · 890 kcal, 76 g",
+     tip:"Squeeze lemon over the chicken right off the broiler. For lunch, pack salad and tzatziki in separate cups; reheat only chicken and quinoa, 90 seconds."}},
+   {d:"Tue",date:"Dec 1",her:"~1,465 kcal, 132 g",his:"~2,840 kcal, 222 g",
+    b:["Greek yogurt bowl with berries, chia and walnuts","5 minutes. Top with a pinch of cinnamon.","1 cup yogurt, 1/2 cup berries, 1 Tbsp chia, 1 Tbsp walnuts (~305 kcal, 26 g)","1.5 cups yogurt, 1 cup berries, 2 Tbsp chia, 1/4 cup walnuts, 1 tsp honey (~680 kcal, 42 g)"],
+    l:["Leftover souvlaki bowl"],
+    s:["Hummus, veg sticks and egg bites","","1/4 cup hummus, veg sticks, 1 egg bite (~255 kcal, 14 g)","1/3 cup hummus, veg sticks, 3 egg bites (~480 kcal, 34 g)"],
+    dn:{t:"Cod plaki (cod baked with tomatoes, white beans and olives)",time:"Active 15 min, total 35 min. Oven-safe skillet, oven at 400°F.",shares:"Shares cannellini, olives, lemon and parsley with Monday's meals.",
+     steps:["Oven 400°F. Cook Monday's sliced onion and pepper in 2 Tbsp oil, 5 min.","Add 4 sliced garlic cloves, 2 cans diced tomatoes, 2 cans cannellini, 1/3 cup olives, 1 tsp oregano, 1/2 tsp salt. Simmer 5 min.","Season the cod, nestle into the sauce, top with lemon slices.","Bake 12 to 15 min until it flakes (145°F). Parsley. Warm his brown rice."],
+     her:"7 oz cod (raw), 1 cup beans and sauce · 430 kcal, 47 g",his:"10 oz cod (raw), 1.25 cups beans and sauce, 1 cup brown rice · 790 kcal, 70 g",
+     tip:"Spoon plenty of sauce over the fish. Reheat lunch covered, 60 to 90 seconds."}},
+   {d:"Wed",date:"Dec 2",her:"~1,370 kcal, 131 g",his:"~2,790 kcal, 215 g",
+    b:["Savory quinoa bowl with eggs, spinach and avocado","Warm quinoa 1 min. Wilt spinach and tomatoes in 1 tsp oil, scramble eggs and whites 2 min, top with avocado.","1/2 cup quinoa, 1 egg + 1/2 cup whites, veg, 1/4 avocado (~370 kcal, 26 g)","1 cup quinoa, 3 eggs + 1/2 cup whites, veg, 1/2 avocado (~685 kcal, 42 g)"],
+    l:["Leftover cod plaki"],
+    s:["Cottage cheese with cucumber and tomato","","3/4 cup cottage cheese, veg (~155 kcal, 21 g)","1 cup cottage cheese, veg, 1/4 cup almonds (~405 kcal, 34 g)"],
+    dn:{t:"Turkey and feta stuffed peppers",time:"Active 20 min, total 40 min. Skillet and 9x13 dish, oven at 400°F.",shares:"Shares turkey, feta and spinach with Saturday's meatballs; quinoa with Monday.",
+     steps:["Oven 400°F. Set Monday's 12 pepper halves cut side up in the dish.","Brown 2 lb turkey with the diced onion in 1 Tbsp oil, 8 min. Add 3 garlic cloves, 1 tsp cumin, 2 tsp oregano, 1 tsp salt.","Stir in 1 can diced tomatoes, 1.5 cups quinoa, 2 cups chopped spinach, 2 oz feta.","Fill peppers, add 1/4 cup water to the dish, cover with foil, bake 20 min. Uncover, add 1 oz feta, bake 5 min."],
+     her:"2 pepper halves, 2 Tbsp Greek yogurt · 415 kcal, 37 g",his:"4 pepper halves, 1/2 avocado · 910 kcal, 69 g",
+     tip:"Finish with lemon and parsley. Pack the avocado whole and slice it at lunch."}},
+   {d:"Thu",date:"Dec 3",her:"~1,430 kcal, 120 g",his:"~3,115 kcal, 221 g",
+    b:["Black bean and egg corn-tortilla tacos","Warm beans with cumin, scramble eggs and whites, char tortillas 20 seconds a side, fill with salsa and avocado.","2 tortillas, 1 egg + 1/2 cup whites, 1/4 cup beans, salsa, 1/4 avocado, 2 Tbsp yogurt (~380 kcal, 29 g)","4 tortillas, 3 eggs + 1/2 cup whites, 1/2 cup beans, salsa, 1/2 avocado, 1 oz cheddar (~835 kcal, 51 g)"],
+    l:["Leftover stuffed peppers"],
+    s:["Hard-boiled eggs and fruit","","2 eggs, 2 clementines (~215 kcal, 13 g)","3 eggs, 1 banana, 1 oz almonds (~485 kcal, 25 g)"],
+    dn:{t:"Skillet moussaka with lean beef, eggplant and lentils",time:"Active 25 min, total 35 min. Large deep skillet.",shares:"Shares crushed tomatoes, onion, oregano and yogurt with the weekend meals.",
+     steps:["Cube the eggplant 3/4 inch. Cook in 1 Tbsp oil with 1/4 cup water, covered, 6 min.","Add 1.5 lb beef and the diced onion; brown 6 min.","Add 3 garlic cloves, 1 tsp cinnamon, 2 tsp oregano, 1 tsp salt.","Add 28 oz crushed tomatoes and the lentils; simmer 10 min.","Stir 1 cup Greek yogurt with 1 oz feta; spoon on top. Parsley. Warm his rice."],
+     her:"1.5 cups moussaka, 3 Tbsp yogurt-feta · 420 kcal, 41 g",his:"2.5 cups moussaka, 1/3 cup yogurt-feta, 2/3 cup brown rice · 885 kcal, 76 g",
+     tip:"Don't skip the cinnamon. For lunch, reheat first, then add the cold yogurt topping."}},
+   {d:"Fri",date:"Dec 4",her:"~1,370 kcal, 120 g",his:"~2,810 kcal, 212 g",
+    b:["Berry overnight oats with Greek yogurt","Mix Thursday night in a pint jar: oats, yogurt, almond milk, chia. Berries for her; banana and almond butter for him.","1/3 cup oats, 3/4 cup yogurt, 1/2 cup almond milk, 1 Tbsp chia, 1/2 cup berries (~330 kcal, 23 g)","2/3 cup oats, 1 cup yogurt, 1 cup almond milk, 1 Tbsp chia, banana, 2 Tbsp almond butter (~745 kcal, 40 g)"],
+    l:["Leftover moussaka"],
+    s:["Crispy chickpeas and string cheese","","1/3 cup chickpeas, 1 string cheese (~210 kcal, 12 g)","2/3 cup chickpeas, 2 string cheese (~420 kcal, 24 g)"],
+    dn:{t:"Shrimp saganaki with chickpeas, spinach and feta",time:"Active 20 min, total 25 min. Large skillet.",shares:"Shares chickpeas, tomatoes, spinach and feta with Saturday's shakshuka.",
+     steps:["Pat 2 lb shrimp dry; season with salt and 1/2 tsp smoked paprika.","Warm 2 Tbsp oil, 4 sliced garlic cloves and pepper flakes, 30 sec. Add 1 pint cherry tomatoes, 4 min until they burst.","Add 1 can chickpeas and 1/4 cup water, 2 min; wilt in 5 oz spinach.","Nestle in shrimp, cover 3 to 4 min until pink. Top with 3 oz feta, dill, lemon.","Warm the thawed quinoa."],
+     her:"6 oz shrimp (raw), 1/4 cup chickpeas, 1/3 cup quinoa, 1/2 oz feta · 410 kcal, 44 g",his:"9 oz shrimp (raw), 1/2 cup chickpeas, 1 cup quinoa, 1 oz feta · 760 kcal, 72 g",
+     tip:"Pull the pan off the heat the moment the shrimp turn pink. Reheat lunch 60 seconds at most."}},
+   {d:"Sat",date:"Dec 5",her:"~1,415 kcal, 119 g",his:"~2,820 kcal, 197 g",
+    b:["Chickpea shakshuka with feta (30 min)","Cook Wednesday's onion and pepper in 1 Tbsp oil 5 min; add garlic, cumin, paprika, 28 oz crushed tomatoes, 1 cup chickpeas; simmer 10 min, add spinach. Crack 6 eggs in, cover 6 to 8 min. Top with 2 oz feta.","2 eggs, 40% of the sauce, 1/2 cup cottage cheese (~500 kcal, 35 g)","4 eggs, 60% of the sauce, 2 corn tortillas, 1/2 avocado (~955 kcal, 46 g)"],
+    l:["Leftover shrimp saganaki"],
+    s:["Edamame and a clementine","Microwave frozen edamame with 1 Tbsp water, covered, 2 to 3 min; salt.","1/2 cup edamame, 1 clementine (~130 kcal, 9 g)","1 cup edamame, 1 oz almonds (~355 kcal, 24 g)"],
+    dn:{t:"Greek turkey-feta meatballs with spaghetti squash",time:"Weekend: active 30 min, total 60 min. Oven at 400°F.",shares:"Shares turkey, feta and spinach with Wednesday; crushed tomatoes with Thursday.",
+     steps:["Halve and seed 2 squash, rub with oil and salt, roast cut side down 35 to 40 min.","Mix 1.5 lb turkey, 1 egg, 2 oz feta, 1 cup chopped spinach, 1/3 cup quinoa, 3 garlic cloves, 2 tsp oregano, 1 tsp salt. Roll 26 meatballs.","Bake on parchment 18 to 20 min, to 165°F.","Sauce: 1 Tbsp oil, 2 garlic cloves, 28 oz crushed tomatoes, oregano, pepper flakes; simmer 15 min, add meatballs.","Shred the squash. Brown the last 0.5 lb turkey for Sunday's hash."],
+     her:"5 meatballs, 1/2 cup sauce, 1.5 cups squash · 375 kcal, 31 g",his:"8 meatballs, 3/4 cup sauce, 1.5 cups squash, 1 cup quinoa · 750 kcal, 55 g",
+     tip:"Scrape the squash with a fork while hot for long strands. Finish with parsley."}},
+   {d:"Sun",date:"Dec 6",her:"~1,410 kcal, 107 g",his:"~2,715 kcal, 190 g",
+    b:["Turkey and sweet potato hash (25 min)","Cook diced sweet potato in 1 Tbsp oil, covered, 8 min. Add Wednesday's pepper and red onion 4 min, then Saturday's turkey and spinach. Fry eggs on top.","3 oz turkey, 4 oz sweet potato, veg, 2 eggs (~450 kcal, 32 g)","5 oz turkey, 8 oz sweet potato, veg, 3 eggs (~760 kcal, 51 g)"],
+    l:["Leftover meatballs and squash"],
+    s:["Pear, walnuts and string cheese","","1 pear, 1 string cheese (~180 kcal, 7 g)","Pear, 1/4 cup walnuts, 2 string cheese (~450 kcal, 18 g)"],
+    dn:{t:"Rosemary-garlic pork tenderloin with roasted potatoes and carrots",time:"Weekend: active 20 min, total 55 min. Oven at 425°F, 2 sheet pans.",shares:"Shares red onion, garlic and lemon with Monday and the morning hash.",
+     steps:["Toss halved baby potatoes, carrot sticks and red onion wedges with 1.5 Tbsp oil, salt, 1 Tbsp rosemary. Roast 15 min.","Rub 2 tenderloins with 1/2 Tbsp oil, 3 garlic cloves, 1 Tbsp rosemary, lemon zest, 1 tsp salt, pepper.","Roast the pork on the second pan 18 to 22 min, to 145°F. Rest 10 min, slice."],
+     her:"4.5 oz pork, 4 oz potatoes, 1 cup carrots and onion · 405 kcal, 37 g",his:"8 oz pork, 10 oz potatoes, 1.5 cups carrots and onion · 755 kcal, 66 g",
+     tip:"145°F pork is slightly pink, juicy and safe. Leftovers are Monday Dec 7's lunch."}}
+  ],
+  shop:[
+   {sec:"Produce",items:["Lemons, 6","Garlic, 2 heads","Bell peppers, 12 (6 large for stuffing)","Red onions, 3","Yellow onions, 4","Cherry or grape tomatoes, 4 pints","English cucumbers, 4","Eggplant, 1 large","Sweet potatoes, 2 medium","Baby spinach, 1 lb tub + 5 oz bag","Avocados, 3 (mixed ripeness)","Spaghetti squash, 2 medium","Baby potatoes, 2 lb bag","Carrots, 2 lb bag","Fresh parsley, 2 bunches","Fresh dill, 1 bunch","Fresh rosemary, 1 pack","Berries, about 2 lb (fresh or frozen)","Bananas, 5","Apples, 2","Pears, 2","Clementines, small bag"]},
+   {sec:"Meat and seafood",items:["Chicken thighs, boneless skinless, 2.5 lb","Cod fillets, 2.25 lb (frozen is fine)","Ground turkey, 93% lean, 4 lb","Ground beef, 93% lean, 1.5 lb","Raw shrimp, peeled and deveined, 2 lb frozen","Pork tenderloin, 2 (about 2.25 lb)"]},
+   {sec:"Dairy and eggs",items:["Large eggs, 3 dozen","Liquid egg whites, 32 oz","Plain 2% Greek yogurt, two 32 oz tubs","2% cottage cheese, 24 oz","Crumbled feta, two 8 oz packs","String cheese, 12-pack","Shredded sharp cheddar, small bag","Unsweetened almond milk, 1 quart"]},
+   {sec:"Pantry and canned",chk:[7,11,12,13,14,15,16,17],items:["Chickpeas, 3 cans (15 oz)","Cannellini beans, 3 cans (15 oz)","Black beans, 1 can (15 oz)","Diced tomatoes, 3 cans (14.5 oz)","Crushed tomatoes, 3 cans (28 oz)","Tuna in water, 3 cans (5 oz)","Kalamata olives, small jar","Quinoa, 4 cups dry","Precooked lentils, 17 oz pack","Hummus, 10 oz","Corn tortillas, 6-inch, 1 pack","Rolled oats, small canister","Chia seeds, small bag","Walnuts, 1 cup","Almonds, 1 cup","Almond butter, 1 jar","Salsa, 16 oz jar","Olive oil, red wine vinegar, honey"]},
+   {sec:"Frozen",items:["Brown rice pouches, about 3.5 cups cooked","Shelled edamame, 12 oz bag"]},
+   {sec:"Spices and gear",chk:[0,1],items:["Dried oregano, cumin, cinnamon, smoked paprika, red pepper flakes, salt, pepper","14 glass containers, 8 sauce cups, 4 pint jars, 12-cup muffin tin + liners"]}
+  ],
+  prep:[
+   {t:"Sunday, Nov 29 (about 75 min)",items:["Heat the oven to 400°F.","Egg bites: whisk 10 eggs + 1 cup egg whites; pour over spinach, pepper and feta in 12 lined muffin cups; bake 20 to 22 min.","Crispy chickpeas: dry 1 can well, toss with 2 tsp oil, paprika, salt; roast 30 to 35 min.","Quinoa: 4 cups dry in 7 cups water, covered 15 min, rest 5. Makes about 12 cups.","Hard-boil 5 eggs: boil, cover, off heat 12 min, ice bath.","Souvlaki chicken: cut thighs into chunks; marinate with oil, lemon, garlic, oregano, salt, pepper.","Tzatziki: 1.5 cups yogurt, squeezed grated cucumber, garlic, lemon, dill, salt.","Make Monday's tuna and white bean lunches.","Fridge 6.5 cups quinoa; freeze 5 cups for Friday and Saturday."]},
+   {t:"Monday, Nov 30 (about 30 min)",items:["Monday's salad: 1.5 cucumbers in chunks, 1 pepper and 1/2 red onion sliced.","Tuesday: slice 1 onion and 1 pepper.","Wednesday: halve and seed 6 peppers; dice 1 onion.","Thursday: dice 1 onion (eggplant stays whole).","Snack sticks: cucumber, pepper, carrots.","Wash parsley, dill and rosemary."]},
+   {t:"Wednesday night (15 min)",items:["Dice 1 onion and 1 pepper for Saturday's shakshuka.","Dice 1 pepper and 1/2 red onion for Sunday's hash."]}
+  ],
+  thaw:[["Monday","Cod","Tuesday"],["Tuesday","2 lb ground turkey","Wednesday"],["Wednesday","Ground beef","Thursday"],["Thursday","Shrimp and frozen quinoa; mix overnight oats","Friday"],["Friday","2 lb ground turkey and pork tenderloins","Saturday and Sunday"]]
+}
+];
+
+
+/* ---------- storage: shared db when available, else this phone ---------- */
+const local={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let db=null, shopState=local.get("shop",{}), inv=local.get("inv",[]), prepDone=local.get("prep",{}), dbNote="Saved on this phone only.";
+let state={week:0,tab:"today",day:null,filter:null,editing:null};
+const $=s=>document.querySelector(s), view=$("#view");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=()=>WEEKS[state.week];
+const keyOf=(w,si,i)=>`${w.id}_${si}_${i}`;
+const defaultStatus=(w,si,i)=>(w.shop[si].chk||[]).includes(i)?"chk":"buy";
+const statusOf=(w,si,i)=>shopState[keyOf(w,si,i)]||defaultStatus(w,si,i);
+function word(s){return s.split(",")[0].toLowerCase().replace(/\(.*?\)/g,"").replace(/^(fresh|large|plain|raw|crumbled|shredded|liquid|baby|unsweetened|dried|precooked|old-fashioned|ground)\s+/,"").trim()}
+function invMatch(name){const k=word(name);if(k.length<3)return null;const stem=k.replace(/e?s$/,"");return inv.find(x=>{const n=String(x.name||"").toLowerCase();return n.includes(stem)||stem.includes(n.replace(/e?s$/,""))})}
+const iname=it=>Array.isArray(it)?it[0]:it;
+const num=s=>{const m=String(s||"").match(/([\d,]+)\s*kcal,\s*(\d+)\s*g/);return m?[m[1],m[2]]:["–","–"]};
+
+async function connect(){
+  try{
+    const c=window.claude; if(!c||!c.use) return;
+    db=await c.use("db"); if(!db) return;
+    dbNote="Shared: changes show on every phone that opens this app.";
+    db.collection("shop").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.status)m[d.id]=v.status});shopState=m;if(state.tab!=="today")render()},()=>{});
+    db.collection("inventory").onSnapshot(snap=>{inv=snap.docs.map(d=>({id:d.id,...d.data()}));if(state.tab==="stock"||state.tab==="shop")render()},()=>{});
+    render();
+  }catch(e){db=null}
+}
+async function setStatus(k,v){shopState={...shopState,[k]:v};render();
+  if(db){try{await db.collection("shop").doc(k).set({status:v})}catch(e){}}else local.set("shop",shopState)}
+async function saveItem(it){
+  if(db){try{const {id,...body}=it;if(id)await db.collection("inventory").doc(id).set(body);else await db.collection("inventory").add(body)}catch(e){}}
+  else{if(!it.id)it.id="i"+Date.now();inv=inv.filter(x=>x.id!==it.id).concat([it]);local.set("inv",inv);render()}}
+async function removeItem(id){if(db){try{await db.collection("inventory").doc(id).delete()}catch(e){}}else{inv=inv.filter(x=>x.id!==id);local.set("inv",inv);render()}}
+
+/* ---------- views ---------- */
+function todayIdx(w){const s=new Date((w.start||w.id)+"T00:00:00"),i=Math.floor((new Date()-s)/864e5);return i>=0&&i<w.days.length?i:0}
+function ticket(when,m,tags){
+  if(!m)return"";
+  const left=!m[2];
+  return `<div class="ticket"><div class="when">${when}</div><div><strong>${esc(m[0])}</strong>${m[1]?`<div class="m">${esc(m[1])}</div>`:""}
+   ${left?"":`<div class="m"><span><b>Hers</b> · ${esc(m[2])}</span><span><b>His</b> · ${esc(m[3])}</span></div>`}
+   ${tags.map(t=>`<span class="lo${t[1]?" og":""}">${esc(t[0])}</span>`).join("")}</div></div>`}
+function renderToday(){
+  const w=W(), di=state.day??todayIdx(w), d=w.days[di], dn=d.dn, h=num(d.her), s=num(d.his);
+  const note=(NOTES[w.id]||[])[di];
+  view.innerHTML=`<h2>${esc(d.d==="Sat"||d.d==="Sun"?"Weekend":"Today")}: ${esc(d.d)} ${esc(d.date)}</h2>
+   <p class="sub">${esc(w.todaySub||"Tap a day. Lunch is last night's dinner, packed at the same size.")}</p>
+   <div class="days" role="group" aria-label="Choose day">${w.days.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===di}"><b>${x.d.toUpperCase()}</b><small>${esc(x.date)}</small></button>`).join("")}</div>
+   ${note?`<div class="note">${esc(note)}</div>`:""}
+   ${ticket("BREAKFAST",d.b,[])}
+   ${ticket("LUNCH",d.l,d.l&&!d.l[2]?[["Leftover",1]]:[["Made Sunday",0]])}
+   ${ticket("SNACK",d.s,[])}
+   ${recipe("DINNER",dn,!!d.cards)}
+   ${(d.cards||[]).map(c=>recipe(c.w,c,false)).join("")}
+   ${d.her?`<h3>Day totals</h3>
+   <div class="totals"><div><small>HER KCAL</small><b>${h[0]}</b></div><div><small>HER PROTEIN</small><b>${h[1]} g</b></div><div><small>HIS KCAL</small><b>${s[0]}</b></div><div><small>HIS PROTEIN</small><b>${s[1]} g</b></div></div>`:""}`;
+}
+function recipe(when,r,feat){
+  const body=(r.pull&&r.pull.length?`<p class="lbl">PULL LIST</p><ul>${r.pull.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")
+   +(r.steps&&r.steps.length?`${r.pull?`<p class="lbl">METHOD</p>`:""}<ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"")
+   +(r.tip?`<p class="tip"><b>Serving tip:</b> ${esc(r.tip)}</p>`:"")+(r.note?`<p class="tip"><b>Chef note:</b> ${esc(r.note)}</p>`:"");
+  return `<div class="ticket${feat?" feat":""}"><div class="when">${esc(when)}</div><div><strong>${esc(r.t)}</strong>
+     ${r.time?`<div class="m">${esc(r.time)}</div>`:""}
+     ${r.yield?`<div class="m"><span><b>Yield</b> · ${esc(r.yield)}</span></div>`:""}
+     ${r.her?`<div class="m"><span><b>Hers</b> · ${esc(r.her)}</span><span><b>His</b> · ${esc(r.his)}</span></div>`:""}
+     ${r.shares?`<span class="lo">${esc(r.shares)}</span>`:""}
+     ${body?`<details class="more"><summary>${r.pull?"Recipe card":"Recipe steps"}</summary>${body}</details>`:""}
+   </div></div>`}
+function renderWeek(){
+  const w=W();
+  const notes=NOTES[w.id]||[], porti=w.days.some(x=>x.her), bfast=w.days.some(x=>x.b);
+  view.innerHTML=`<h2>The week</h2><p class="sub">${esc(w.weekSub||"Every dinner makes tomorrow's lunches.")} Tap a day to open it.${w.doc?` <a href="${esc(w.doc)}" target="_blank" rel="noopener">${esc(w.docLabel||"Printable plan")}</a>`:""}</p>
+   <div class="group"><h3>Dinners <span>${porti?"Her day · His day":"Time · production note"}</span></h3>
+   ${w.days.map((x,i)=>`<button class="wl" data-goday="${i}"><span class="wk">${x.d.toUpperCase()} ${esc(x.date.split(" ")[1])}</span><span><b>${esc(x.dn.t)}</b><small>${porti&&x.her?`${esc(x.her)} · ${esc(x.his)}`:esc(notes[i]||x.dn.time)}</small></span></button>`).join("")}</div>
+   ${w.feature?`<div class="group"><h3>${esc(w.feature.t.toUpperCase())}</h3><ul class="plain">${w.feature.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   ${w.leftovers?`<div class="group"><h3>LEFTOVERS PLAN</h3><ul class="plain">${w.leftovers.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   ${bfast?`<div class="group"><h3>Breakfasts and snacks</h3>
+   ${w.days.filter(x=>x.b).map(x=>`<div class="wl" style="cursor:default"><span class="wk">${x.d.toUpperCase()}</span><span><b>${esc(x.b?x.b[0]:"")}</b><small>Snack: ${esc(x.s?x.s[0]:"")}</small></span></div>`).join("")}</div>`:""}
+   <p class="sub">${esc(w.budget)} ${esc(w.shopDay)}</p>`;
+}
+function renderShop(){
+  const w=W(); const c={buy:0,got:0,have:0,chk:0}; let total=0;
+  w.shop.forEach((s,si)=>s.items.forEach((_,i)=>{c[statusOf(w,si,i)]++;total++}));
+  const done=c.got+c.have, f=state.filter;
+  view.innerHTML=`<h2>Shopping list</h2><p class="sub">Tap an item's status to change it. ${esc(w.shopDay)} ${esc(w.budget)}</p>
+   <div class="progress"><div><small>TO BUY</small><strong>${c.buy}</strong></div><div><small>PURCHASED</small><strong>${c.got}</strong></div><div><small>ON HAND</small><strong>${c.have}</strong></div><div><small>CHECK PANTRY</small><strong>${c.chk}</strong></div><div class="bar"><i style="width:${total?done/total*100:0}%"></i></div></div>
+   <div class="chips" role="group" aria-label="Show only">${ORDER.map(k=>`<button class="st st-${k}" data-filter="${k}" aria-pressed="${f===k}">${S[k]}</button>`).join("")}${f?`<button class="btn sm" data-filter="">Show all</button>`:""}</div>
+   <p class="share">${esc(dbNote)}</p>
+   ${w.shop.map((s,si)=>{const rows=s.items.map((it,i)=>{const st=statusOf(w,si,i);if(f&&st!==f)return"";const nm=iname(it),dt=Array.isArray(it)?it[1]:"",m=invMatch(nm),k=keyOf(w,si,i);
+     return `<div class="row"><div class="c"><b>${esc(nm)}</b>${dt?`<p>${esc(dt)}</p>`:""}${m?`<span class="hint">In inventory: ${esc(m.name)}${m.qty?" · "+esc(m.qty):""} · ${esc(m.loc)}</span>`:""}</div><div class="acts">${st==="got"&&!m&&SEC_LOC[s.sec]?`<button class="btn sm" data-addinv="${si}_${i}">+ Inventory</button>`:""}<button class="st st-${st}" data-cycle="${k}" aria-label="${esc(nm)}: ${S[st]}. Tap to change.">${S[st]}</button></div></div>`}).join("");
+     return rows?`<div class="group"><h3>${esc(s.sec.toUpperCase())}<span>${s.items.length} items</span></h3>${rows}</div>`:""}).join("")}`;
+}
+function renderPrep(){
+  const w=W(); let all=0,dn=0;
+  w.prep.forEach((p,pi)=>p.items.forEach((_,i)=>{all++;if(prepDone[`${w.id}_${pi}_${i}`])dn++}));
+  view.innerHTML=`<h2>Prep plan</h2><p class="sub">${esc(w.prepSub||"Sunday sets up the batch items; Monday's chopping happens while dinner cooks.")}</p>
+   <div class="progress" style="grid-template-columns:1fr"><div><small>PREP DONE</small><strong>${dn}/${all}</strong></div><div class="bar"><i style="width:${all?dn/all*100:0}%"></i></div></div>
+   ${w.prep.map((p,pi)=>`<div class="group"><h3>${esc(p.t.toUpperCase())}</h3>${p.items.map((x,i)=>{const k=`${w.id}_${pi}_${i}`;return `<label class="row check ${prepDone[k]?"done":""}"><input type="checkbox" id="p-${k}" data-prep="${k}" ${prepDone[k]?"checked":""}><span class="c"><b>${esc(x)}</b></span></label>`}).join("")}</div>`).join("")}
+   ${w.thaw?`<div class="group"><h3>THAW THE NIGHT BEFORE</h3><table><thead><tr><th>Night</th><th>Move to fridge</th><th>For</th></tr></thead><tbody>${w.thaw.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+   ${w.safety?`<div class="group"><h3>NON-NEGOTIABLE FOOD SAFETY</h3><ul class="plain">${w.safety.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}`;
+}
+function renderStock(){
+  const e=state.editing;
+  const groups=[["PANTRY",["Pantry"]],["REFRIGERATOR",["Kitchen fridge","Garage fridge"]],["FREEZER",["Kitchen freezer","Garage freezer"]]];
+  view.innerHTML=`<h2>Kitchen inventory</h2><p class="sub">Keep this current and the shopping list flags what you already have. The garage fridge and freezer hold overflow.</p>
+   <div class="group"><h3>${e?"EDIT ITEM":"ADD AN ITEM"}</h3><form class="add" id="addForm">
+     <input class="full" id="fName" placeholder="Item, e.g. Greek yogurt" required value="${esc(e?.name||"")}" aria-label="Item">
+     <input id="fQty" placeholder="Amount, e.g. 2 tubs" value="${esc(e?.qty||"")}" aria-label="Amount">
+     <select id="fLoc" aria-label="Where">${LOCS.map(l=>`<option ${(e?.loc||"Pantry")===l?"selected":""}>${l}</option>`).join("")}</select>
+     <input class="full" id="fNote" placeholder="Note, e.g. use by Dec 3" value="${esc(e?.note||"")}" aria-label="Note">
+     <div class="full" style="display:flex;gap:8px"><button class="btn pri" type="submit">${e?"Save changes":"Add item"}</button>${e?`<button class="btn" type="button" id="cancelEdit">Cancel</button>`:""}</div>
+   </form></div>
+   <p class="share">${esc(dbNote)}</p>
+   ${groups.map(([g,locs])=>`<h3>${g==="PANTRY"?"Pantry":g==="REFRIGERATOR"?"Refrigerator":"Freezer"}</h3>${locs.map(l=>{const items=inv.filter(x=>x.loc===l).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+     return `<div class="group"><h3>${esc(l.toUpperCase())}<span>${l.startsWith("Garage")?"Overflow · ":""}${items.length} items</span></h3>${items.length?items.map(x=>`<div class="row"><div class="c"><b>${esc(x.name)}${x.qty?" · "+esc(x.qty):""}</b>${x.note?`<p>${esc(x.note)}</p>`:""}</div><div class="acts"><button class="btn sm" data-edit="${esc(x.id)}">Edit</button><button class="btn sm" data-del="${esc(x.id)}">Used up</button></div></div>`).join(""):`<div class="empty">Nothing listed here yet. Add an item above.</div>`}</div>`}).join("")}`).join("")}`;
+}
+function render(){
+  const w=W(); $("#hTitle").textContent=w.label; $("#hSub").textContent=RANGE[w.id]||w.theme;
+  $("#pills").innerHTML=(w.pills||["Healthy · high protein","Mediterranean · Blue Zones","Weeknights ≤ 40 min"]).map(p=>`<b>${esc(p)}</b>`).join("");
+  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.tab===state.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  ({today:renderToday,week:renderWeek,shop:renderShop,prep:renderPrep,stock:renderStock})[state.tab]();
+}
+
+/* ---------- events ---------- */
+$("#weekSel").innerHTML=WEEKS.map((w,i)=>`<option value="${i}">${esc(w.label)} · ${esc(w.theme)}</option>`).join("");
+$("#weekSel").addEventListener("change",e=>{state.week=+e.target.value;state.day=null;state.filter=null;render()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;location.hash=b.dataset.tab;render();window.scrollTo(0,0)});
+view.addEventListener("click",e=>{
+  const t=e.target;
+  const d=t.closest("[data-day]"); if(d){state.day=+d.dataset.day;render();return}
+  const g=t.closest("[data-goday]"); if(g){state.day=+g.dataset.goday;state.tab="today";location.hash="today";render();window.scrollTo(0,0);return}
+  const c=t.closest("[data-cycle]"); if(c){const k=c.dataset.cycle,p=k.split("_");const cur=shopState[k]||defaultStatus(W(),+p[1],+p[2]);setStatus(k,ORDER[(ORDER.indexOf(cur)+1)%4]);return}
+  const fb=t.closest("[data-filter]"); if(fb){const k=fb.dataset.filter||null;state.filter=(k&&state.filter!==k)?k:null;render();return}
+  const a=t.closest("[data-addinv]"); if(a){const [si,i]=a.dataset.addinv.split("_").map(Number);const s=W().shop[si],raw=iname(s.items[i]);saveItem({name:raw.split(",")[0],qty:(raw.split(",")[1]||"").trim(),loc:SEC_LOC[s.sec]||"Pantry",note:"Bought for the "+W().label.toLowerCase()});return}
+  const ed=t.closest("[data-edit]"); if(ed){state.editing=inv.find(x=>x.id===ed.dataset.edit)||null;render();window.scrollTo(0,0);return}
+  const del=t.closest("[data-del]"); if(del){removeItem(del.dataset.del);return}
+  if(t.closest("#cancelEdit")){state.editing=null;render()}
+});
+view.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.prep;if(k){prepDone={...prepDone,[k]:e.target.checked};local.set("prep",prepDone);render()}});
+view.addEventListener("submit",e=>{e.preventDefault();const name=$("#fName").value.trim();if(!name)return;
+  const it={name,qty:$("#fQty").value.trim(),loc:$("#fLoc").value,note:$("#fNote").value.trim()};
+  if(state.editing)it.id=state.editing.id;state.editing=null;saveItem(it);if(db)render()});
+(function(){const now=new Date();const i=WEEKS.findIndex(w=>{const s=new Date((w.start||w.id)+"T00:00:00");return now>=s&&now<new Date(s.getTime()+7*864e5)});if(i>=0){state.week=i;$("#weekSel").value=String(i)}})();
+const TABS=["today","week","shop","prep","stock"];
+const h=location.hash.slice(1); if(TABS.includes(h))state.tab=h;
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==state.tab){state.tab=t;render()}});
+window.addEventListener("beforeprint",()=>document.querySelectorAll("details.more").forEach(x=>x.open=true));
+render(); connect();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+}
+</script>
+</body></html>
