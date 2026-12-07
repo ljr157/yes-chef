@@ -1,5 +1,5 @@
 // YES Chef! offline cache. Version changes on every build, so each new week replaces the old cache.
-const VERSION = '20261207-meatless';
+const VERSION = '20261207-tweaks';
 const CACHE = 'yeschef-' + VERSION;
 const PRECACHE = ['./','apple-touch-icon.png','icon-192.png','icon-512.png','index.html','manifest.webmanifest','thanksgiving-week.pdf'];
 self.addEventListener('install', e => {
